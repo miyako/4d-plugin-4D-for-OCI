@@ -80,7 +80,7 @@ jobs:
   build-macos:
     name: Build macOS, sign, notarize & release
     needs: [version, build-windows]
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
         with:
