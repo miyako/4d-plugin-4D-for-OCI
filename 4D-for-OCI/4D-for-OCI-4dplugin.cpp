@@ -184,7 +184,7 @@ void PluginMain(PA_long32 selector, PA_PluginParameters params) {
         case kSel_OCIRawResize:          cmd_OCIRawResize(params);          break;
         case kSel_OCIRawSize:            cmd_OCIRawSize(params);            break;
 
-        // Collection (stubs)
+        // Collection
         case kSel_OCICollAppend:         cmd_OCICollAppend(params);         break;
         case kSel_OCICollAssign:         cmd_OCICollAssign(params);         break;
         case kSel_OCICollAssignElem:     cmd_OCICollAssignElem(params);     break;
@@ -193,7 +193,7 @@ void PluginMain(PA_long32 selector, PA_PluginParameters params) {
         case kSel_OCICollSize:           cmd_OCICollSize(params);           break;
         case kSel_OCICollTrim:           cmd_OCICollTrim(params);           break;
 
-        // Iterator (stubs)
+        // Iterator
         case kSel_OCIIterCreate:         cmd_OCIIterCreate(params);         break;
         case kSel_OCIIterDelete:         cmd_OCIIterDelete(params);         break;
         case kSel_OCIIterInit:           cmd_OCIIterInit(params);           break;
@@ -201,7 +201,7 @@ void PluginMain(PA_long32 selector, PA_PluginParameters params) {
         case kSel_OCIIterNext:           cmd_OCIIterNext(params);           break;
         case kSel_OCIIterPrev:           cmd_OCIIterPrev(params);           break;
 
-        // Table (stubs)
+        // Table
         case kSel_OCITableDelete:        cmd_OCITableDelete(params);        break;
         case kSel_OCITableExists:        cmd_OCITableExists(params);        break;
         case kSel_OCITableFirst:         cmd_OCITableFirst(params);         break;
@@ -209,6 +209,8 @@ void PluginMain(PA_long32 selector, PA_PluginParameters params) {
         case kSel_OCITableNext:          cmd_OCITableNext(params);          break;
         case kSel_OCITablePrev:          cmd_OCITablePrev(params);          break;
         case kSel_OCITableSize:          cmd_OCITableSize(params);          break;
+        case kSel_OCITypeByName:         cmd_OCITypeByName(params);         break;
+        case kSel_OCIObjectNew:          cmd_OCIObjectNew(params);          break;
     }
 }
 
@@ -265,6 +267,13 @@ static void cmd_OCIHandleAlloc(PA_PluginParameters params) {
 static void cmd_OCIHandleFree(PA_PluginParameters params) {
     PA_long32 hndlId = PA_GetLongParameter(params, 1);
 
+    // Iterators are object-cache objects released by OCIIterDelete,
+    // not OCI handles; keep the entry so the caller can still do so.
+    if (handles().getType(hndlId) == OCI_PT_ITER) {
+        PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+        return;
+    }
+
     ub4 type = 0;
     void* hndlp = handles().remove(hndlId, &type);
     if (!hndlp) {
@@ -277,8 +286,10 @@ static void cmd_OCIHandleFree(PA_PluginParameters params) {
         stmtBuffers().removeStmt(hndlId);
     }
 
-    // Actually free the OCI handle if we know its type
-    if (type != 0) {
+    // Actually free the OCI handle if we know its type. Entries tagged
+    // OCI_PT_COLL/OCI_PT_ELEM are borrowed references into OCI
+    // object-cache memory and must not be passed to OCIHandleFree.
+    if (type != 0 && !isPluginPointerType(type)) {
         OCIHandleFree(hndlp, type);
     }
 
@@ -623,6 +634,13 @@ static void cmd_OCIDescriptorAlloc(PA_PluginParameters params) {
 // OCIDescriptorFree(descp) : status
 static void cmd_OCIDescriptorFree(PA_PluginParameters params) {
     PA_long32 descId = PA_GetLongParameter(params, 1);
+
+    // Iterators must be released with OCIIterDelete, not here.
+    if (handles().getType(descId) == OCI_PT_ITER) {
+        PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+        return;
+    }
+
     ub4 type = 0;
     void* descp = handles().remove(descId, &type);
 
@@ -631,7 +649,8 @@ static void cmd_OCIDescriptorFree(PA_PluginParameters params) {
         return;
     }
 
-    if (type != 0) {
+    // Skip OCIDescriptorFree for borrowed collection/element references.
+    if (type != 0 && !isPluginPointerType(type)) {
         OCIDescriptorFree(descp, type);
     }
 
@@ -2869,76 +2888,721 @@ static void cmd_OCIRawSize(PA_PluginParameters params) {
 }
 
 // ============================================================
-// COLLECTION stubs
+// COLLECTION / ITERATOR / TABLE commands
 // ============================================================
+// Thin wrappers over the OCI OCIColl*()/OCIIter*()/OCITable*()
+// functions declared in orl.h. The environment must have been created
+// with OCI_OBJECT mode (OCIEnvCreate mode argument) for these calls
+// to succeed. 4D Longint parameters map to OCI C arguments in
+// prototype order:
+//   - env/err  : handle IDs for OCIEnv*/OCIError* (OCI_HTYPE_ENV /
+//                OCI_HTYPE_ERROR)
+//   - coll/tbl : handle IDs for borrowed OCIColl* descriptors
+//                (registered with OCI_PT_COLL)
+//   - itr      : handle ID for an OCIIter* (registered with OCI_PT_ITER)
+//   - elem/elemind : handle IDs for element/indicator pointers. Any
+//                registered pointer that is not itself an OCI_HTYPE_*
+//                handle is accepted; its interpretation depends on the
+//                collection's element type. A 0 ID maps to NULL, which
+//                for elemind means "element is not NULL" per OCI docs.
+//   - index    : collection element index, passed to OCI unchanged
+//                (OCI index base is preserved, not converted)
+// Element and indicator pointers returned by OCICollGetElem and the
+// OCIIter* functions are borrowed from the collection/object cache;
+// they are registered with OCI_PT_ELEM parented to the collection ID
+// and become invalid when that collection handle is removed.
 
+// Resolve an environment handle ID with type verification
+static OCIEnv* collEnv(PA_long32 id) {
+    return (handles().getType(id) == OCI_HTYPE_ENV)
+        ? handles().getAs<OCIEnv>(id) : nullptr;
+}
+
+// Resolve an error handle ID with type verification
+static OCIError* collErr(PA_long32 id) {
+    return (handles().getType(id) == OCI_HTYPE_ERROR)
+        ? handles().getAs<OCIError>(id) : nullptr;
+}
+
+// Resolve a collection handle ID (OCIColl* == OCITable*)
+static OCIColl* collHandle(PA_long32 id) {
+    return (handles().getType(id) == OCI_PT_COLL)
+        ? handles().getAs<OCIColl>(id) : nullptr;
+}
+
+// Resolve an iterator handle ID
+static OCIIter* iterHandle(PA_long32 id) {
+    return (handles().getType(id) == OCI_PT_ITER)
+        ? handles().getAs<OCIIter>(id) : nullptr;
+}
+
+// Resolve an element/indicator pointer handle ID. Handles that are
+// themselves OCI_HTYPE_* objects cannot be collection elements.
+static void* elemHandle(PA_long32 id) {
+    ub4 t = handles().getType(id);
+    if (t >= OCI_HTYPE_FIRST && t <= OCI_HTYPE_LAST) return nullptr;
+    return handles().get(id);
+}
+
+// Register a borrowed element/indicator pointer; returns its handle ID
+// (0 when the pointer is NULL). 'parent' is the owning collection ID.
+static PA_long32 addElemRef(void* p, PA_long32 parent) {
+    return p ? handles().add(p, OCI_PT_ELEM, parent) : 0;
+}
+
+// OCICollAppend(envhp; errhp; elem; elemind; coll) : status
+//   p1 envhp    [in]  env handle ID
+//   p2 errhp    [in]  error handle ID
+//   p3 elem     [in]  element pointer handle ID (NULL -> OCI error)
+//   p4 elemind  [in]  null-indicator pointer handle ID (0 -> not NULL)
+//   p5 coll     [in]  collection handle ID (OCIColl*)
 static void cmd_OCICollAppend(PA_PluginParameters params) {
-    PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+    OCIEnv*   env  = collEnv(PA_GetLongParameter(params, 1));
+    OCIError* err  = collErr(PA_GetLongParameter(params, 2));
+    void*     elem = elemHandle(PA_GetLongParameter(params, 3));
+    void*     elemind = elemHandle(PA_GetLongParameter(params, 4));
+    OCIColl*  coll = collHandle(PA_GetLongParameter(params, 5));
+
+    if (!env || !err || !coll) {
+        PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+        return;
+    }
+
+    // OCICollAppend(env, err, elem, elemind, coll)
+    sword status = OCICollAppend(env, err, elem, elemind, coll);
+    PA_ReturnLong(params, oci_check(status));
 }
+
+// OCICollAssign(envhp; errhp; rhs; lhs) : status
+//   p1 envhp [in] env handle ID
+//   p2 errhp [in] error handle ID
+//   p3 rhs   [in] source collection handle ID (deep-copied by OCI)
+//   p4 lhs   [in] destination collection handle ID
 static void cmd_OCICollAssign(PA_PluginParameters params) {
-    PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+    OCIEnv*  env  = collEnv(PA_GetLongParameter(params, 1));
+    OCIError* err = collErr(PA_GetLongParameter(params, 2));
+    OCIColl* rhs  = collHandle(PA_GetLongParameter(params, 3));
+    OCIColl* lhs  = collHandle(PA_GetLongParameter(params, 4));
+
+    if (!env || !err || !rhs || !lhs) {
+        PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+        return;
+    }
+
+    // OCICollAssign(env, err, rhs, lhs)
+    sword status = OCICollAssign(env, err, rhs, lhs);
+    PA_ReturnLong(params, oci_check(status));
 }
+
+// OCICollAssignElem(envhp; errhp; index; elem; elemind; coll) : status
+//   p1 envhp    [in] env handle ID
+//   p2 errhp    [in] error handle ID
+//   p3 index    [in] element index (OCI index base preserved)
+//   p4 elem     [in] source element pointer handle ID
+//   p5 elemind  [in] null-indicator pointer handle ID (0 -> not NULL)
+//   p6 coll     [in] collection handle ID
 static void cmd_OCICollAssignElem(PA_PluginParameters params) {
-    PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+    OCIEnv*   env  = collEnv(PA_GetLongParameter(params, 1));
+    OCIError* err  = collErr(PA_GetLongParameter(params, 2));
+    sb4       index = (sb4)PA_GetLongParameter(params, 3);
+    void*     elem = elemHandle(PA_GetLongParameter(params, 4));
+    void*     elemind = elemHandle(PA_GetLongParameter(params, 5));
+    OCIColl*  coll = collHandle(PA_GetLongParameter(params, 6));
+
+    if (!env || !err || !coll) {
+        PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+        return;
+    }
+
+    // OCICollAssignElem(env, err, index, elem, elemind, coll)
+    sword status = OCICollAssignElem(env, err, index, elem, elemind, coll);
+    PA_ReturnLong(params, oci_check(status));
 }
+
+// OCICollGetElem(envhp; errhp; coll; index; exists_out; elem_out; elemind_out) : status
+//   p1 envhp      [in]  env handle ID
+//   p2 errhp      [in]  error handle ID
+//   p3 coll       [in]  collection handle ID
+//   p4 index      [in]  element index
+//   p5 exists_out [out] 1 if element exists else 0
+//   p6 elem_out   [out] handle ID of borrowed element pointer (0 if none)
+//   p7 elemind_out[out] handle ID of borrowed indicator pointer (0 if none)
 static void cmd_OCICollGetElem(PA_PluginParameters params) {
-    PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+    OCIEnv*   env  = collEnv(PA_GetLongParameter(params, 1));
+    OCIError* err  = collErr(PA_GetLongParameter(params, 2));
+    PA_long32 collId = PA_GetLongParameter(params, 3);
+    sb4       index  = (sb4)PA_GetLongParameter(params, 4);
+    PA_long32 collParent = collId;
+
+    PA_SetLongParameter(params, 5, 0);
+    PA_SetLongParameter(params, 6, 0);
+    PA_SetLongParameter(params, 7, 0);
+
+    OCIColl* coll = collHandle(collId);
+    if (!env || !err || !coll) {
+        PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+        return;
+    }
+
+    boolean exists = 0;
+    void*   elem = nullptr;
+    void*   elemind = nullptr;
+
+    // OCICollGetElem(env, err, coll, index, &exists, &elem, &elemind)
+    sword status = OCICollGetElem(env, err, coll, index,
+                                  &exists, &elem, &elemind);
+    if (status == OCI_SUCCESS) {
+        PA_SetLongParameter(params, 5, (PA_long32)(exists ? 1 : 0));
+        PA_SetLongParameter(params, 6, addElemRef(elem, collParent));
+        PA_SetLongParameter(params, 7, addElemRef(elemind, collParent));
+    }
+    PA_ReturnLong(params, oci_check(status));
 }
+
+// OCICollMax(envhp; coll) : max_elements
+//   p1 envhp [in] env handle ID
+//   p2 coll  [in] collection handle ID
+// Returns the OCI upper bound (0 = unbounded). There is no OCI error
+// handle in the OCI prototype; invalid inputs return OCI_ERROR (-1),
+// which cannot be confused with a valid bound.
 static void cmd_OCICollMax(PA_PluginParameters params) {
-    PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+    OCIEnv*  env  = collEnv(PA_GetLongParameter(params, 1));
+    OCIColl* coll = collHandle(PA_GetLongParameter(params, 2));
+
+    if (!env || !coll) {
+        PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+        return;
+    }
+
+    // OCICollMax(env, coll) returns sb4 upper bound
+    PA_ReturnLong(params, (PA_long32)OCICollMax(env, coll));
 }
+
+// OCICollSize(envhp; errhp; coll; size_out) : status
+//   p1 envhp    [in]  env handle ID
+//   p2 errhp    [in]  error handle ID
+//   p3 coll     [in]  collection handle ID
+//   p4 size_out [out] current element count (OCI definition: deleted
+//                     nested-table elements are still counted)
 static void cmd_OCICollSize(PA_PluginParameters params) {
-    PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+    OCIEnv*   env  = collEnv(PA_GetLongParameter(params, 1));
+    OCIError* err  = collErr(PA_GetLongParameter(params, 2));
+    OCIColl*  coll = collHandle(PA_GetLongParameter(params, 3));
+
+    PA_SetLongParameter(params, 4, 0);
+    if (!env || !err || !coll) {
+        PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+        return;
+    }
+
+    sb4 size = 0;
+    // OCICollSize(env, err, coll, &size)
+    sword status = OCICollSize(env, err, coll, &size);
+    if (status == OCI_SUCCESS) {
+        PA_SetLongParameter(params, 4, (PA_long32)size);
+    }
+    PA_ReturnLong(params, oci_check(status));
 }
+
+// OCICollTrim(envhp; errhp; trim_num; coll) : status
+//   p1 envhp    [in] env handle ID
+//   p2 errhp    [in] error handle ID
+//   p3 trim_num [in] number of elements to remove from the end
+//   p4 coll     [in] collection handle ID
 static void cmd_OCICollTrim(PA_PluginParameters params) {
-    PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+    OCIEnv*   env  = collEnv(PA_GetLongParameter(params, 1));
+    OCIError* err  = collErr(PA_GetLongParameter(params, 2));
+    sb4       trimNum = (sb4)PA_GetLongParameter(params, 3);
+    OCIColl*  coll = collHandle(PA_GetLongParameter(params, 4));
+
+    if (!env || !err || !coll) {
+        PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+        return;
+    }
+
+    // OCICollTrim(env, err, trim_num, coll)
+    sword status = OCICollTrim(env, err, trimNum, coll);
+    PA_ReturnLong(params, oci_check(status));
 }
 
-// ============================================================
-// ITERATOR stubs
-// ============================================================
-
+// OCIIterCreate(envhp; errhp; coll; itr_out) : status
+//   p1 envhp    [in]  env handle ID
+//   p2 errhp    [in]  error handle ID
+//   p3 coll     [in]  collection handle ID
+//   p4 itr_out  [out] handle ID of the new OCIIter* (0 on failure)
 static void cmd_OCIIterCreate(PA_PluginParameters params) {
-    PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+    OCIEnv*   env  = collEnv(PA_GetLongParameter(params, 1));
+    OCIError* err  = collErr(PA_GetLongParameter(params, 2));
+    PA_long32 collId = PA_GetLongParameter(params, 3);
+
+    PA_SetLongParameter(params, 4, 0);
+
+    OCIColl* coll = collHandle(collId);
+    if (!env || !err || !coll) {
+        PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+        return;
+    }
+
+    OCIIter* itr = nullptr;
+    // OCIIterCreate(env, err, coll, &itr)
+    sword status = OCIIterCreate(env, err, coll, &itr);
+    if (status == OCI_SUCCESS && itr) {
+        // Iterator lives in the object cache; parent it to the
+        // collection so it is invalidated if the collection is freed.
+        PA_SetLongParameter(params, 4,
+                            handles().add(itr, OCI_PT_ITER, collId));
+    }
+    PA_ReturnLong(params, oci_check(status));
 }
+
+// OCIIterDelete(envhp; errhp; itr) : status
+//   p1 envhp [in] env handle ID
+//   p2 errhp [in] error handle ID
+//   p3 itr   [in] iterator handle ID
+// OCIIterDelete consumes the iterator: OCI sets the pointer to NULL
+// before returning, so the table entry is removed after the call.
 static void cmd_OCIIterDelete(PA_PluginParameters params) {
-    PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+    OCIEnv*   env = collEnv(PA_GetLongParameter(params, 1));
+    OCIError* err = collErr(PA_GetLongParameter(params, 2));
+    PA_long32 itrId = PA_GetLongParameter(params, 3);
+
+    OCIIter* itr = iterHandle(itrId);
+    if (!env || !err || !itr) {
+        PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+        return;
+    }
+
+    // OCIIterDelete(env, err, &itr)
+    sword status = OCIIterDelete(env, err, &itr);
+    handles().remove(itrId);
+    PA_ReturnLong(params, oci_check(status));
 }
+
+// OCIIterInit(envhp; errhp; coll; itr) : status
+//   p1 envhp [in] env handle ID
+//   p2 errhp [in] error handle ID
+//   p3 coll  [in] collection handle ID to iterate
+//   p4 itr   [in] iterator handle ID (may be re-pointed to coll)
 static void cmd_OCIIterInit(PA_PluginParameters params) {
-    PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+    OCIEnv*   env  = collEnv(PA_GetLongParameter(params, 1));
+    OCIError* err  = collErr(PA_GetLongParameter(params, 2));
+    PA_long32 collId = PA_GetLongParameter(params, 3);
+    PA_long32 itrId  = PA_GetLongParameter(params, 4);
+
+    OCIColl* coll = collHandle(collId);
+    OCIIter* itr  = iterHandle(itrId);
+    if (!env || !err || !coll || !itr) {
+        PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+        return;
+    }
+
+    // OCIIterInit(env, err, coll, itr)
+    sword status = OCIIterInit(env, err, coll, itr);
+    if (status == OCI_SUCCESS) {
+        // OCI permits reusing an iterator for a different collection;
+        // keep the recorded parent in sync.
+        handles().setParent(itrId, collId);
+    }
+    PA_ReturnLong(params, oci_check(status));
 }
+
+// OCIIterGetCurrent(envhp; errhp; itr; elem_out; elemind_out) : status
+//   p1 envhp       [in]  env handle ID
+//   p2 errhp       [in]  error handle ID
+//   p3 itr         [in]  iterator handle ID
+//   p4 elem_out    [out] handle ID of borrowed current element (0 if none)
+//   p5 elemind_out [out] handle ID of borrowed indicator (0 if none)
 static void cmd_OCIIterGetCurrent(PA_PluginParameters params) {
-    PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+    OCIEnv*   env = collEnv(PA_GetLongParameter(params, 1));
+    OCIError* err = collErr(PA_GetLongParameter(params, 2));
+    PA_long32 itrId = PA_GetLongParameter(params, 3);
+
+    PA_SetLongParameter(params, 4, 0);
+    PA_SetLongParameter(params, 5, 0);
+
+    OCIIter* itr = iterHandle(itrId);
+    if (!env || !err || !itr) {
+        PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+        return;
+    }
+
+    void* elem = nullptr;
+    void* elemind = nullptr;
+    PA_long32 parent = handles().getParent(itrId);
+
+    // OCIIterGetCurrent(env, err, itr, &elem, &elemind)
+    sword status = OCIIterGetCurrent(env, err, itr, &elem, &elemind);
+    if (status == OCI_SUCCESS) {
+        PA_SetLongParameter(params, 4, addElemRef(elem, parent));
+        PA_SetLongParameter(params, 5, addElemRef(elemind, parent));
+    }
+    PA_ReturnLong(params, oci_check(status));
 }
+
+// OCIIterNext(envhp; errhp; itr; elem_out; elemind_out; eoc_out) : status
+//   p1 envhp       [in]  env handle ID
+//   p2 errhp       [in]  error handle ID
+//   p3 itr         [in]  iterator handle ID (advanced by OCI)
+//   p4 elem_out    [out] handle ID of borrowed next element (0 if none)
+//   p5 elemind_out [out] handle ID of borrowed indicator (0 if none)
+//   p6 eoc_out     [out] 1 at end of collection else 0
 static void cmd_OCIIterNext(PA_PluginParameters params) {
-    PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+    OCIEnv*   env = collEnv(PA_GetLongParameter(params, 1));
+    OCIError* err = collErr(PA_GetLongParameter(params, 2));
+    PA_long32 itrId = PA_GetLongParameter(params, 3);
+
+    PA_SetLongParameter(params, 4, 0);
+    PA_SetLongParameter(params, 5, 0);
+    PA_SetLongParameter(params, 6, 0);
+
+    OCIIter* itr = iterHandle(itrId);
+    if (!env || !err || !itr) {
+        PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+        return;
+    }
+
+    void*    elem = nullptr;
+    void*    elemind = nullptr;
+    boolean  eoc = 0;
+    PA_long32 parent = handles().getParent(itrId);
+
+    // OCIIterNext(env, err, itr, &elem, &elemind, &eoc)
+    sword status = OCIIterNext(env, err, itr, &elem, &elemind, &eoc);
+    if (status == OCI_SUCCESS) {
+        PA_SetLongParameter(params, 4, addElemRef(elem, parent));
+        PA_SetLongParameter(params, 5, addElemRef(elemind, parent));
+        PA_SetLongParameter(params, 6, (PA_long32)(eoc ? 1 : 0));
+    }
+    PA_ReturnLong(params, oci_check(status));
 }
+
+// OCIIterPrev(envhp; errhp; itr; elem_out; elemind_out; boc_out) : status
+//   p1 envhp       [in]  env handle ID
+//   p2 errhp       [in]  error handle ID
+//   p3 itr         [in]  iterator handle ID (moved back by OCI)
+//   p4 elem_out    [out] handle ID of borrowed previous element
+//   p5 elemind_out [out] handle ID of borrowed indicator
+//   p6 boc_out     [out] 1 at beginning of collection else 0
 static void cmd_OCIIterPrev(PA_PluginParameters params) {
-    PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+    OCIEnv*   env = collEnv(PA_GetLongParameter(params, 1));
+    OCIError* err = collErr(PA_GetLongParameter(params, 2));
+    PA_long32 itrId = PA_GetLongParameter(params, 3);
+
+    PA_SetLongParameter(params, 4, 0);
+    PA_SetLongParameter(params, 5, 0);
+    PA_SetLongParameter(params, 6, 0);
+
+    OCIIter* itr = iterHandle(itrId);
+    if (!env || !err || !itr) {
+        PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+        return;
+    }
+
+    void*    elem = nullptr;
+    void*    elemind = nullptr;
+    boolean  boc = 0;
+    PA_long32 parent = handles().getParent(itrId);
+
+    // OCIIterPrev(env, err, itr, &elem, &elemind, &boc)
+    sword status = OCIIterPrev(env, err, itr, &elem, &elemind, &boc);
+    if (status == OCI_SUCCESS) {
+        PA_SetLongParameter(params, 4, addElemRef(elem, parent));
+        PA_SetLongParameter(params, 5, addElemRef(elemind, parent));
+        PA_SetLongParameter(params, 6, (PA_long32)(boc ? 1 : 0));
+    }
+    PA_ReturnLong(params, oci_check(status));
 }
 
-// ============================================================
-// TABLE stubs
-// ============================================================
-
+// OCITableDelete(envhp; errhp; index; tbl) : status
+//   p1 envhp [in] env handle ID
+//   p2 errhp [in] error handle ID
+//   p3 index [in] nested-table index to delete (creates a "hole")
+//   p4 tbl   [in] nested-table handle ID (OCIColl*/OCITable*)
 static void cmd_OCITableDelete(PA_PluginParameters params) {
-    PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+    OCIEnv*   env   = collEnv(PA_GetLongParameter(params, 1));
+    OCIError* err   = collErr(PA_GetLongParameter(params, 2));
+    sb4       index = (sb4)PA_GetLongParameter(params, 3);
+    OCIColl*  tbl   = collHandle(PA_GetLongParameter(params, 4));
+
+    if (!env || !err || !tbl) {
+        PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+        return;
+    }
+
+    // OCITableDelete(env, err, index, tbl) — tbl is OCITable* == OCIColl*
+    sword status = OCITableDelete(env, err, index, (OCITable*)tbl);
+    PA_ReturnLong(params, oci_check(status));
 }
+
+// OCITableExists(envhp; errhp; tbl; index; exists_out) : status
+//   p1 envhp      [in]  env handle ID
+//   p2 errhp      [in]  error handle ID
+//   p3 tbl        [in]  nested-table handle ID
+//   p4 index      [in]  index to test
+//   p5 exists_out [out] 1 if the index exists else 0
 static void cmd_OCITableExists(PA_PluginParameters params) {
-    PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+    OCIEnv*   env   = collEnv(PA_GetLongParameter(params, 1));
+    OCIError* err   = collErr(PA_GetLongParameter(params, 2));
+    OCIColl*  tbl   = collHandle(PA_GetLongParameter(params, 3));
+    sb4       index = (sb4)PA_GetLongParameter(params, 4);
+
+    PA_SetLongParameter(params, 5, 0);
+    if (!env || !err || !tbl) {
+        PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+        return;
+    }
+
+    boolean exists = 0;
+    // OCITableExists(env, err, tbl, index, &exists)
+    sword status = OCITableExists(env, err, (OCITable*)tbl, index, &exists);
+    if (status == OCI_SUCCESS) {
+        PA_SetLongParameter(params, 5, (PA_long32)(exists ? 1 : 0));
+    }
+    PA_ReturnLong(params, oci_check(status));
 }
+
+// OCITableFirst(envhp; errhp; tbl; index_out) : status
+//   p1 envhp      [in]  env handle ID
+//   p2 errhp      [in]  error handle ID
+//   p3 tbl        [in]  nested-table handle ID
+//   p4 index_out  [out] first existing index (OCI_ERROR if table empty)
 static void cmd_OCITableFirst(PA_PluginParameters params) {
-    PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+    OCIEnv*   env   = collEnv(PA_GetLongParameter(params, 1));
+    OCIError* err   = collErr(PA_GetLongParameter(params, 2));
+    OCIColl*  tbl   = collHandle(PA_GetLongParameter(params, 3));
+
+    PA_SetLongParameter(params, 4, 0);
+    if (!env || !err || !tbl) {
+        PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+        return;
+    }
+
+    sb4 index = 0;
+    // OCITableFirst(env, err, tbl, &index)
+    sword status = OCITableFirst(env, err, (OCITable*)tbl, &index);
+    if (status == OCI_SUCCESS) {
+        PA_SetLongParameter(params, 4, (PA_long32)index);
+    }
+    PA_ReturnLong(params, oci_check(status));
 }
+
+// OCITableLast(envhp; errhp; tbl; index_out) : status
+//   p1 envhp      [in]  env handle ID
+//   p2 errhp      [in]  error handle ID
+//   p3 tbl        [in]  nested-table handle ID
+//   p4 index_out  [out] last existing index (OCI_ERROR if table empty)
 static void cmd_OCITableLast(PA_PluginParameters params) {
-    PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+    OCIEnv*   env   = collEnv(PA_GetLongParameter(params, 1));
+    OCIError* err   = collErr(PA_GetLongParameter(params, 2));
+    OCIColl*  tbl   = collHandle(PA_GetLongParameter(params, 3));
+
+    PA_SetLongParameter(params, 4, 0);
+    if (!env || !err || !tbl) {
+        PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+        return;
+    }
+
+    sb4 index = 0;
+    // OCITableLast(env, err, tbl, &index)
+    sword status = OCITableLast(env, err, (OCITable*)tbl, &index);
+    if (status == OCI_SUCCESS) {
+        PA_SetLongParameter(params, 4, (PA_long32)index);
+    }
+    PA_ReturnLong(params, oci_check(status));
 }
+
+// OCITableNext(envhp; errhp; index; tbl; next_index_out; exists_out) : status
+//   p1 envhp          [in]  env handle ID
+//   p2 errhp          [in]  error handle ID
+//   p3 index          [in]  starting index (exclusive)
+//   p4 tbl            [in]  nested-table handle ID
+//   p5 next_index_out [out] smallest existing index > index
+//   p6 exists_out     [out] 1 if a next index exists else 0
 static void cmd_OCITableNext(PA_PluginParameters params) {
-    PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+    OCIEnv*   env   = collEnv(PA_GetLongParameter(params, 1));
+    OCIError* err   = collErr(PA_GetLongParameter(params, 2));
+    sb4       index = (sb4)PA_GetLongParameter(params, 3);
+    OCIColl*  tbl   = collHandle(PA_GetLongParameter(params, 4));
+
+    PA_SetLongParameter(params, 5, 0);
+    PA_SetLongParameter(params, 6, 0);
+    if (!env || !err || !tbl) {
+        PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+        return;
+    }
+
+    sb4     nextIndex = 0;
+    boolean exists = 0;
+    // OCITableNext(env, err, index, tbl, &next_index, &exists)
+    sword status = OCITableNext(env, err, index, (OCITable*)tbl,
+                                &nextIndex, &exists);
+    if (status == OCI_SUCCESS) {
+        PA_SetLongParameter(params, 5, (PA_long32)nextIndex);
+        PA_SetLongParameter(params, 6, (PA_long32)(exists ? 1 : 0));
+    }
+    PA_ReturnLong(params, oci_check(status));
 }
+
+// OCITablePrev(envhp; errhp; index; tbl; prev_index_out; exists_out) : status
+//   p1 envhp          [in]  env handle ID
+//   p2 errhp          [in]  error handle ID
+//   p3 index          [in]  starting index (exclusive)
+//   p4 tbl            [in]  nested-table handle ID
+//   p5 prev_index_out [out] largest existing index < index
+//   p6 exists_out     [out] 1 if a previous index exists else 0
 static void cmd_OCITablePrev(PA_PluginParameters params) {
-    PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+    OCIEnv*   env   = collEnv(PA_GetLongParameter(params, 1));
+    OCIError* err   = collErr(PA_GetLongParameter(params, 2));
+    sb4       index = (sb4)PA_GetLongParameter(params, 3);
+    OCIColl*  tbl   = collHandle(PA_GetLongParameter(params, 4));
+
+    PA_SetLongParameter(params, 5, 0);
+    PA_SetLongParameter(params, 6, 0);
+    if (!env || !err || !tbl) {
+        PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+        return;
+    }
+
+    sb4     prevIndex = 0;
+    boolean exists = 0;
+    // OCITablePrev(env, err, index, tbl, &prev_index, &exists)
+    sword status = OCITablePrev(env, err, index, (OCITable*)tbl,
+                                &prevIndex, &exists);
+    if (status == OCI_SUCCESS) {
+        PA_SetLongParameter(params, 5, (PA_long32)prevIndex);
+        PA_SetLongParameter(params, 6, (PA_long32)(exists ? 1 : 0));
+    }
+    PA_ReturnLong(params, oci_check(status));
 }
+
+// OCITableSize(envhp; errhp; tbl; size_out) : status
+//   p1 envhp    [in]  env handle ID
+//   p2 errhp    [in]  error handle ID
+//   p3 tbl      [in]  nested-table handle ID
+//   p4 size_out [out] element count excluding deleted elements
 static void cmd_OCITableSize(PA_PluginParameters params) {
-    PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+    OCIEnv*   env   = collEnv(PA_GetLongParameter(params, 1));
+    OCIError* err   = collErr(PA_GetLongParameter(params, 2));
+    OCIColl*  tbl   = collHandle(PA_GetLongParameter(params, 3));
+
+    PA_SetLongParameter(params, 4, 0);
+    if (!env || !err || !tbl) {
+        PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+        return;
+    }
+
+    sb4 size = 0;
+    // OCITableSize(env, err, tbl, &size)
+    sword status = OCITableSize(env, err, (OCITable*)tbl, &size);
+    if (status == OCI_SUCCESS) {
+        PA_SetLongParameter(params, 4, (PA_long32)size);
+    }
+    PA_ReturnLong(params, oci_check(status));
+}
+
+// ============================================================
+// OBJECT commands (type descriptors / instance creation)
+// ============================================================
+// These provide the minimal acquisition path for OCIColl* handles:
+//   OCITypeByName -> OCIType* TDO (OCI_PT_TDO)
+//   OCIObjectNew  -> object-cache instance; for collection typecodes
+//                    this is an OCIColl* usable by all commands above
+// The pin/allocation duration is fixed to OCI_DURATION_SESSION and the
+// object is created as a "value" (table = NULL), matching the OCI
+// documented pattern for standalone collection creation.
+
+// Resolve a service handle ID with type verification
+static OCISvcCtx* svcHandle(PA_long32 id) {
+    return (handles().getType(id) == OCI_HTYPE_SVCCTX)
+        ? handles().getAs<OCISvcCtx>(id) : nullptr;
+}
+
+// Resolve a type-descriptor handle ID (OCIType* from OCITypeByName)
+static OCIType* tdoHandle(PA_long32 id) {
+    return (handles().getType(id) == OCI_PT_TDO)
+        ? handles().getAs<OCIType>(id) : nullptr;
+}
+
+// OCITypeByName(envhp; errhp; svchp; schema; type; tdo_out) : status
+//   p1 envhp    [in]  env handle ID (must be OCI_OBJECT mode)
+//   p2 errhp    [in]  error handle ID
+//   p3 svchp    [in]  service handle ID
+//   p4 schema   [in]  schema name text; empty -> caller's default schema
+//   p5 type     [in]  type name text (case-sensitive, usually uppercase)
+//   p6 tdo_out  [out] handle ID of the pinned OCIType* TDO (0 on failure)
+// Internally passes version_name=NULL, pin_duration=OCI_DURATION_SESSION,
+// get_option=OCI_TYPEGET_ALL.
+static void cmd_OCITypeByName(PA_PluginParameters params) {
+    OCIEnv*    env  = collEnv(PA_GetLongParameter(params, 1));
+    OCIError*  err  = collErr(PA_GetLongParameter(params, 2));
+    OCISvcCtx* svc  = svcHandle(PA_GetLongParameter(params, 3));
+
+    PA_Unistring* uSchema = PA_GetStringParameter(params, 4);
+    PA_Unistring* uType   = PA_GetStringParameter(params, 5);
+    std::string schema = unistr_to_utf8(uSchema);
+    std::string type   = unistr_to_utf8(uType);
+
+    PA_SetLongParameter(params, 6, 0);
+    if (!env || !err || !svc || type.empty()) {
+        PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+        return;
+    }
+
+    OCIType* tdo = nullptr;
+    // OCITypeByName(env, err, svc, schema, slen, type, tlen,
+    //               version, vlen, pin_duration, get_option, &tdo)
+    sword status = OCITypeByName(env, err, svc,
+        schema.empty() ? nullptr : (const oratext*)schema.c_str(),
+        (ub4)schema.size(),
+        (const oratext*)type.c_str(), (ub4)type.size(),
+        nullptr, 0,
+        OCI_DURATION_SESSION, OCI_TYPEGET_ALL, &tdo);
+    if ((status == OCI_SUCCESS || status == OCI_SUCCESS_WITH_INFO) && tdo) {
+        // TDO is pinned in the object cache; the handle is a borrowed
+        // reference released at session end or cache flush.
+        PA_SetLongParameter(params, 6, handles().add(tdo, OCI_PT_TDO));
+    }
+    PA_ReturnLong(params, oci_check(status));
+}
+
+// OCIObjectNew(envhp; errhp; svchp; typecode; tdo; instance_out) : status
+//   p1 envhp         [in]  env handle ID (must be OCI_OBJECT mode)
+//   p2 errhp         [in]  error handle ID
+//   p3 svchp         [in]  service handle ID
+//   p4 typecode      [in]  OCITypeCode (e.g. OCI_TYPECODE_NAMEDCOLLECTION
+//                        = 122 for a VARRAY or nested-table type)
+//   p5 tdo           [in]  TDO handle ID from OCITypeByName
+//   p6 instance_out  [out] handle ID of the new instance (0 on failure)
+// Internally passes table=NULL, duration=OCI_DURATION_SESSION,
+// value=TRUE. For collection typecodes the instance is an OCIColl*
+// registered as OCI_PT_COLL and usable by all collection commands;
+// other typecodes yield OCI_PT_OBJECT handles with no further
+// operations exposed yet.
+static void cmd_OCIObjectNew(PA_PluginParameters params) {
+    OCIEnv*    env      = collEnv(PA_GetLongParameter(params, 1));
+    OCIError*  err      = collErr(PA_GetLongParameter(params, 2));
+    OCISvcCtx* svc      = svcHandle(PA_GetLongParameter(params, 3));
+    OCITypeCode typecode = (OCITypeCode)PA_GetLongParameter(params, 4);
+    OCIType*   tdo      = tdoHandle(PA_GetLongParameter(params, 5));
+
+    PA_SetLongParameter(params, 6, 0);
+    if (!env || !err || !svc || !tdo) {
+        PA_ReturnLong(params, (PA_long32)OCI_ERROR);
+        return;
+    }
+
+    void* instance = nullptr;
+    // OCIObjectNew(env, err, svc, typecode, tdo, table, duration,
+    //              value, &instance)
+    sword status = OCIObjectNew(env, err, svc, typecode, tdo,
+                                nullptr, OCI_DURATION_SESSION,
+                                TRUE, &instance);
+    if ((status == OCI_SUCCESS || status == OCI_SUCCESS_WITH_INFO) && instance) {
+        ub4 tag = (typecode == OCI_TYPECODE_NAMEDCOLLECTION ||
+                   typecode == OCI_TYPECODE_VARRAY ||
+                   typecode == OCI_TYPECODE_TABLE)
+                  ? OCI_PT_COLL : OCI_PT_OBJECT;
+        PA_SetLongParameter(params, 6, handles().add(instance, tag));
+    }
+    PA_ReturnLong(params, oci_check(status));
 }

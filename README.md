@@ -6,7 +6,7 @@ This is a modern clone of the original "4D for OCI" plugin (deprecated 2020), re
 
 ## Status
 
-**145 commands** — 125 implemented, 20 stubbed (Collection/Iterator/Table):
+**147 commands** — all implemented:
 
 | Theme | Commands | Count | Status |
 |-------|----------|-------|--------|
@@ -21,9 +21,10 @@ This is a modern clone of the original "4D for OCI" plugin (deprecated 2020), re
 | Date Bind/Define | `OCIBindDateByPos/Name`, `OCIDefineDateByPos` | 3 | ✅ |
 | Ref | `OCIRefAssign/Clear`, `FromHex/ToHex`, `HexSize`, `IsEqual/IsNull` | 7 | ✅ |
 | Raw | `OCIRawAllocSize`, `AssignBytes/Raw`, `Ptr`, `Resize`, `Size` | 6 | ✅ |
-| Collection | `OCICollAppend/Assign/AssignElem/GetElem/Max/Size/Trim` | 7 | ⬜ stub |
-| Iterator | `OCIIterCreate/Delete/Init/GetCurrent/Next/Prev` | 6 | ⬜ stub |
-| Table | `OCITableDelete/Exists/First/Last/Next/Prev/Size` | 7 | ⬜ stub |
+| Collection | `OCICollAppend/Assign/AssignElem/GetElem/Max/Size/Trim` | 7 | ✅ |
+| Iterator | `OCIIterCreate/Delete/Init/GetCurrent/Next/Prev` | 6 | ✅ |
+| Table | `OCITableDelete/Exists/First/Last/Next/Prev/Size` | 7 | ✅ |
+| Object | `OCITypeByName`, `OCIObjectNew` | 2 | ✅ |
 
 ## Download
 
@@ -65,7 +66,7 @@ Test methods are in `4D-for-OCI/4D-for-OCI-test/Project/Sources/Methods/`. Run `
 
 - **Phase 1**: extras, handles, error, connection, attr, stmt, transaction, describe, server
 - **Phase 2**: math, cache, lob
-- **Phase 3**: date, ref, raw, stubs
+- **Phase 3**: date, ref, raw, collection
 
 ## CI/CD
 

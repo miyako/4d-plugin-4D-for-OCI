@@ -34,11 +34,14 @@ public:
         return table;
     }
 
-    // Register a new OCI pointer with its type, returns its integer ID
-    PA_long32 add(void* ptr, ub4 type = 0) {
+    // Register a new OCI pointer with its type, returns its integer ID.
+    // 'parent' optionally records the handle ID this entry depends on
+    // (e.g. an iterator's collection, or an element's collection);
+    // removing the parent entry invalidates the child entries.
+    PA_long32 add(void* ptr, ub4 type = 0, PA_long32 parent = 0) {
         std::lock_guard<std::mutex> lock(m_mutex);
         PA_long32 id = m_nextId++;
-        m_handles[id] = {ptr, type};
+        m_handles[id] = {ptr, type, parent};
         return id;
     }
 
@@ -56,7 +59,23 @@ public:
         return (it != m_handles.end()) ? it->second.type : 0;
     }
 
-    // Remove a handle by its integer ID, returns the pointer and type
+    // Get the parent handle ID recorded for an entry (0 = none)
+    PA_long32 getParent(PA_long32 id) const {
+        std::lock_guard<std::mutex> lock(m_mutex);
+        auto it = m_handles.find(id);
+        return (it != m_handles.end()) ? it->second.parent : 0;
+    }
+
+    // Update the recorded parent of an existing entry
+    void setParent(PA_long32 id, PA_long32 parent) {
+        std::lock_guard<std::mutex> lock(m_mutex);
+        auto it = m_handles.find(id);
+        if (it != m_handles.end()) it->second.parent = parent;
+    }
+
+    // Remove a handle by its integer ID, returns the pointer and type.
+    // Entries parented to the removed ID are invalidated as well, so a
+    // dependent handle (e.g. an iterator) cannot outlive its parent.
     void* remove(PA_long32 id, ub4* outType = nullptr) {
         std::lock_guard<std::mutex> lock(m_mutex);
         auto it = m_handles.find(id);
@@ -67,6 +86,13 @@ public:
         void* ptr = it->second.ptr;
         if (outType) *outType = it->second.type;
         m_handles.erase(it);
+        for (auto child = m_handles.begin(); child != m_handles.end(); ) {
+            if (child->second.parent == id) {
+                child = m_handles.erase(child);
+            } else {
+                ++child;
+            }
+        }
         return ptr;
     }
 
@@ -87,6 +113,7 @@ private:
     struct HandleEntry {
         void* ptr;
         ub4   type;
+        PA_long32 parent;
     };
     OCIHandleTable() : m_nextId(1) {}
     mutable std::mutex m_mutex;
@@ -96,6 +123,34 @@ private:
 
 // Shorthand
 inline OCIHandleTable& handles() { return OCIHandleTable::instance(); }
+
+// ============================================================
+// Plugin-managed handle type tags
+// ============================================================
+// These tag handle-table entries that point to OCI objects which are
+// NOT OCI_HTYPE_* handles and therefore must never be passed to
+// OCIHandleFree/OCIDescriptorFree:
+//   - OCIColl* collection descriptors (borrowed; owned by the OCI
+//     object cache or the define/bind buffer they came from)
+//   - OCIIter* iterators (owned by the object cache; released with
+//     OCIIterDelete, not OCIHandleFree)
+//   - element/indicator pointers returned by OCICollGetElem and the
+//     OCIIter* functions (borrowed from the collection)
+//   - OCIType* type descriptors pinned by OCITypeByName and object
+//     instances created by OCIObjectNew (owned by the object cache;
+//     instances are session-duration values)
+// Values are outside the OCI_HTYPE_* range (1..OCI_HTYPE_LAST) so they
+// can never collide with a real OCI handle type.
+#define OCI_PT_COLL   0x80000001u
+#define OCI_PT_ITER   0x80000002u
+#define OCI_PT_ELEM   0x80000003u
+#define OCI_PT_TDO    0x80000004u
+#define OCI_PT_OBJECT 0x80000005u
+
+// True for type tags managed by the plugin rather than OCI itself
+inline bool isPluginPointerType(ub4 type) {
+    return (type & 0x80000000u) != 0;
+}
 
 // ============================================================
 // String Conversion: PA_Unistring (UTF-16) ↔ std::string (UTF-8)

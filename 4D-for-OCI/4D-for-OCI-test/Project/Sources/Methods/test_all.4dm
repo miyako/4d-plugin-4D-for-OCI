@@ -16,7 +16,7 @@ If (Application info.headless)
     test_date
     test_ref
     test_raw
-    test_stubs
+    test_collection
 
     LOG EVENT(Into system standard outputs; "PASS"; Information message)
 

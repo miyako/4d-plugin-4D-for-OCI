@@ -150,5 +150,8 @@
 {"theme":"4D for OCI : Relational","syntax":"OCITableLast(&L;&L;&L;&L):L","threadSafe":true},
 {"theme":"4D for OCI : Relational","syntax":"OCITableNext(&L;&L;&L;&L;&L;&L):L","threadSafe":true},
 {"theme":"4D for OCI : Relational","syntax":"OCITablePrev(&L;&L;&L;&L;&L;&L):L","threadSafe":true},
-{"theme":"4D for OCI : Relational","syntax":"OCITableSize(&L;&L;&L;&L):L","threadSafe":true}
+{"theme":"4D for OCI : Relational","syntax":"OCITableSize(&L;&L;&L;&L):L","threadSafe":true},
+
+{"theme":"4D for OCI : Object","syntax":"OCITypeByName(&L;&L;&L;&T;&T;&L):L","threadSafe":true},
+{"theme":"4D for OCI : Object","syntax":"OCIObjectNew(&L;&L;&L;&L;&L;&L):L","threadSafe":true}
 ]}

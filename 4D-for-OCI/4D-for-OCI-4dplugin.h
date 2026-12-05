@@ -155,7 +155,7 @@
 #define kSel_OCIRawResize           124
 #define kSel_OCIRawSize             125
 
-// Collection (stubs)
+// Collection
 #define kSel_OCICollAppend          126
 #define kSel_OCICollAssign          127
 #define kSel_OCICollAssignElem      128
@@ -164,7 +164,7 @@
 #define kSel_OCICollSize            131
 #define kSel_OCICollTrim            132
 
-// Iterator (stubs)
+// Iterator
 #define kSel_OCIIterCreate          133
 #define kSel_OCIIterDelete          134
 #define kSel_OCIIterInit            135
@@ -172,7 +172,7 @@
 #define kSel_OCIIterNext            137
 #define kSel_OCIIterPrev            138
 
-// Table (stubs)
+// Table
 #define kSel_OCITableDelete         139
 #define kSel_OCITableExists         140
 #define kSel_OCITableFirst          141
@@ -181,7 +181,11 @@
 #define kSel_OCITablePrev           144
 #define kSel_OCITableSize           145
 
-#define kSel_MaxCommand         145
+// Object
+#define kSel_OCITypeByName         146
+#define kSel_OCIObjectNew          147
+
+#define kSel_MaxCommand         147
 
 // ============================================================
 // Command function declarations
@@ -336,7 +340,7 @@ static void cmd_OCIRawPtr(PA_PluginParameters params);
 static void cmd_OCIRawResize(PA_PluginParameters params);
 static void cmd_OCIRawSize(PA_PluginParameters params);
 
-// Collection (stubs)
+// Collection
 static void cmd_OCICollAppend(PA_PluginParameters params);
 static void cmd_OCICollAssign(PA_PluginParameters params);
 static void cmd_OCICollAssignElem(PA_PluginParameters params);
@@ -345,7 +349,7 @@ static void cmd_OCICollMax(PA_PluginParameters params);
 static void cmd_OCICollSize(PA_PluginParameters params);
 static void cmd_OCICollTrim(PA_PluginParameters params);
 
-// Iterator (stubs)
+// Iterator
 static void cmd_OCIIterCreate(PA_PluginParameters params);
 static void cmd_OCIIterDelete(PA_PluginParameters params);
 static void cmd_OCIIterInit(PA_PluginParameters params);
@@ -353,7 +357,7 @@ static void cmd_OCIIterGetCurrent(PA_PluginParameters params);
 static void cmd_OCIIterNext(PA_PluginParameters params);
 static void cmd_OCIIterPrev(PA_PluginParameters params);
 
-// Table (stubs)
+// Table
 static void cmd_OCITableDelete(PA_PluginParameters params);
 static void cmd_OCITableExists(PA_PluginParameters params);
 static void cmd_OCITableFirst(PA_PluginParameters params);
@@ -361,5 +365,9 @@ static void cmd_OCITableLast(PA_PluginParameters params);
 static void cmd_OCITableNext(PA_PluginParameters params);
 static void cmd_OCITablePrev(PA_PluginParameters params);
 static void cmd_OCITableSize(PA_PluginParameters params);
+
+// Object
+static void cmd_OCITypeByName(PA_PluginParameters params);
+static void cmd_OCIObjectNew(PA_PluginParameters params);
 
 #endif // PLUGIN_4D_FOR_OCI_H
