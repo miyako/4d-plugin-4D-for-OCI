@@ -151,9 +151,18 @@ jobs:
         run: |
           set -euo pipefail
           BUNDLE="4D-for-OCI/4D-for-OCI-test/Plugins/4D-for-OCI.bundle"
-          mkdir -p "$BUNDLE/Contents/Windows64"
-          cp winbuild/*.4DX "$BUNDLE/Contents/Windows64/" || true
-          cp winbuild/*.dll "$BUNDLE/Contents/Windows64/" || true
+          # The windows-binaries artifact root is .../Contents (the least
+          # common ancestor of the uploaded paths), so downloaded files land
+          # in winbuild/Windows64 and winbuild/Resources - not in winbuild/.
+          mkdir -p "$BUNDLE/Contents/Windows64" "$BUNDLE/Contents/Resources"
+          cp -R winbuild/Windows64/. "$BUNDLE/Contents/Windows64/"
+          cp -R winbuild/Resources/. "$BUNDLE/Contents/Resources/"
+          # Fail the build instead of shipping a Windows-less release.
+          test -f "$BUNDLE/Contents/Windows64/4D-for-OCI.4DX"
+          test -f "$BUNDLE/Contents/Windows64/oci.dll"
+          test -f "$BUNDLE/Contents/Resources/manifest.json"
+          echo "--- Windows64 contents ---"
+          ls -lh "$BUNDLE/Contents/Windows64/"
           echo "BUNDLE_PATH=$BUNDLE" >> "$GITHUB_ENV"
 
       - name: Codesign
