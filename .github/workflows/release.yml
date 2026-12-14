@@ -143,7 +143,7 @@ jobs:
       contents: read
       actions: read
       id-token: write
-    uses: miyako/4d-windows-signing/.github/workflows/sign-windows.yml@19a5ba2c16758dbdd653d9a6af228d4039977918
+    uses: miyako/4d-windows-signing/.github/workflows/sign-windows.yml@64b109de5473650452815bffe045dc2006abfaf4
     with:
       unsigned-artifact-id: ${{ needs.build-windows.outputs.artifact-id }}
       unsigned-artifact-digest: ${{ needs.build-windows.outputs.artifact-digest }}
