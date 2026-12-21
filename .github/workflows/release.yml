@@ -75,7 +75,6 @@ jobs:
     outputs:
       artifact-id: ${{ steps.unsigned.outputs.artifact-id }}
       artifact-digest: ${{ steps.unsigned.outputs.artifact-digest }}
-      runtime-artifact-id: ${{ steps.runtime.outputs.artifact-id }}
     steps:
       - name: Require manual dispatch on main
         shell: bash
@@ -118,11 +117,10 @@ jobs:
 
       # Upload ONLY the unsigned PE files, flat: upload-artifact stores them
       # under the common directory (Contents/Windows64), so the archive
-      # paths are exactly 4D-for-OCI.4DX and the three small Oracle runtime
-      # DLLs. These exact relative paths are what the central signing
-      # policy lists for this repository; keep them in sync.
-      # oraociei.dll (~302 MiB) exceeds the central service's per-file
-      # size limit and is uploaded unsigned in a separate artifact below.
+      # paths are exactly the five files below. These exact relative paths
+      # are what the central signing policy lists for this repository; keep
+      # them in sync. oraociei.dll (~302 MiB) is the Oracle Instant Client
+      # runtime; the entry's per-file/per-archive limits accommodate it.
       - name: upload unsigned windows binaries
         id: unsigned
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -132,16 +130,8 @@ jobs:
             4D-for-OCI/cmake-build/Plugins/4D-for-OCI/Contents/Windows64/4D-for-OCI.4DX
             4D-for-OCI/cmake-build/Plugins/4D-for-OCI/Contents/Windows64/oci.dll
             4D-for-OCI/cmake-build/Plugins/4D-for-OCI/Contents/Windows64/orannz.dll
+            4D-for-OCI/cmake-build/Plugins/4D-for-OCI/Contents/Windows64/oraociei.dll
             4D-for-OCI/cmake-build/Plugins/4D-for-OCI/Contents/Windows64/orasql.dll
-          if-no-files-found: error
-          retention-days: 1
-
-      - name: upload over-limit windows runtime unsigned
-        id: runtime
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: windows-runtime-${{ github.run_id }}-${{ github.run_attempt }}
-          path: 4D-for-OCI/cmake-build/Plugins/4D-for-OCI/Contents/Windows64/oraociei.dll
           if-no-files-found: error
           retention-days: 1
 
@@ -177,6 +167,7 @@ jobs:
             4D-for-OCI.4DX
             oci.dll
             orannz.dll
+            oraociei.dll
             orasql.dll
           UNSIGNED_ARTIFACT_ID: ${{ needs.build-windows.outputs.artifact-id }}
           UNSIGNED_ARTIFACT_DIGEST: ${{ needs.build-windows.outputs.artifact-digest }}
@@ -241,19 +232,13 @@ jobs:
           path: signed-windows
           merge-multiple: true
 
-      - name: download over-limit windows runtime unsigned
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-        with:
-          artifact-ids: ${{ needs.build-windows.outputs.runtime-artifact-id }}
-          path: windows-runtime
-          merge-multiple: true
-
       - name: stage verified signed windows binaries
         env:
           SIGNED_FILES: |
             4D-for-OCI.4DX
             oci.dll
             orannz.dll
+            oraociei.dll
             orasql.dll
           SIGNED_MANIFEST: ${{ needs.verify-signed-windows.outputs.signed-manifest }}
         run: |
@@ -263,10 +248,7 @@ jobs:
             [ -n "$f" ] || continue
             cp "signed-windows/signed/$f" "winbuild/$f"
           done <<< "$SIGNED_FILES"
-          # oraociei.dll is not signable (over the central per-file size
-          # limit); take the exact unsigned copy the Windows build produced.
-          cp "windows-runtime/oraociei.dll" "winbuild/oraociei.dll"
-          test "$(printf '%s\n' "$SIGNED_MANIFEST" | grep -c .)" -eq 4
+          test "$(printf '%s\n' "$SIGNED_MANIFEST" | grep -c .)" -eq 5
           printf '%s\n' "$SIGNED_MANIFEST" | shasum -a 256 -c -
 
       - name: Import Developer ID certificate
