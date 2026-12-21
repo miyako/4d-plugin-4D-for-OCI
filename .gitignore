@@ -17,3 +17,7 @@ oracle/windows-x64/*
 
 # macOS
 .DS_Store
+
+# Reference PDFs (extracted into site/reference/commands.json; kept out of Git)
+references/4D_for_OCI8_2004.pdf
+references/4D_for_OCI8_2004_Addendum.pdf

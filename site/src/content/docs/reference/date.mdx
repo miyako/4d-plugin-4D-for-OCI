@@ -1,0 +1,195 @@
+---
+title: "Command reference: Dates"
+description: "OCIDate arithmetic, text conversion and date bind/define — signatures, parameters and behavior of the OCI* commands in this group."
+sidebar:
+  order: 8
+editUrl: false
+---
+
+The 11 commands of the *Dates* group, in manifest order. Parameter descriptions come from the 2004 reference guide and its addendum; signatures reflect this implementation. Commands are thin wrappers over the Oracle Call Interface — see [the user guide](../../guide/) for the handle model and typical flows.
+
+### `OCIDateAddDays`
+
+`OCIDateAddDays(err: Longint↔; date: Date; num_days: Longint; result: Date↔) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `err` | Longint | ↔  |
+| `date` | Date | →  |
+| `num_days` | Longint | →  |
+| `result` | Date | ↔  |
+
+Please refer to the command OCIDateAddDays in the documentation provided by Oracle Corp.
+
+### `OCIDateAddMonths`
+
+`OCIDateAddMonths(err: Longint↔; date: Date; num_months: Longint; result: Date↔) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `err` | Longint | ↔  |
+| `date` | Date | →  |
+| `num_months` | Longint | →  |
+| `result` | Date | ↔  |
+
+Please refer to the command OCIDateAddMonths in the documentation provided by Oracle Corp.
+
+### `OCIDateFromText`
+
+`OCIDateFromText(err: Longint↔; date_str: Text; fmt: Text; lang_name: Text; date: Date←; time: Time←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `err` | Longint | ↔  |
+| `date_str` | Text | →  |
+| `fmt` | Text | →  |
+| `lang_name` | Text | →  |
+| `date` | Date | ←  |
+| `time` | Time | ←  |
+
+Please refer to the command OCIDateFromText in the documentation provided by Oracle Corp.
+
+### `OCIDateToText`
+
+`OCIDateToText(err: Longint↔; date: Date; time: Time; fmt: Text; lang_name: Text; buf: Pointer←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `err` | Longint | ↔  |
+| `date` | Date | →  |
+| `time` | Time | →  |
+| `fmt` | Text | →  |
+| `lang_name` | Text | →  |
+| `buf` | Pointer | ←  |
+
+Please refer to the command OCIDateToText in the documentation provided by Oracle Corp.
+
+### `OCIDateSysDate`
+
+`OCIDateSysDate(err: Longint↔; sys_date: Date←; sys_time: Time←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `err` | Longint | ↔  |
+| `sys_date` | Date | ←  |
+| `sys_time` | Time | ←  |
+
+Please refer to the command OCIDateSysDate in the documentation provided by Oracle Corp.
+
+### `OCIDateLastDay`
+
+`OCIDateLastDay(err: Longint↔; date: Date; last_day: Date←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `err` | Longint | ↔  |
+| `date` | Date | →  |
+| `last_day` | Date | ←  |
+
+Please refer to the command OCIDateLastDay in the documentation provided by Oracle Corp.
+
+### `OCIDateNextDay`
+
+`OCIDateNextDay(err: Longint↔; date: Date; day: Text; next_day: Date←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `err` | Longint | ↔  |
+| `date` | Date | →  |
+| `day` | Text | →  |
+| `next_day` | Date | ←  |
+
+Please refer to the command OCIDateNextDay in the documentation provided by Oracle Corp.
+
+### `OCIDateZoneToZone`
+
+`OCIDateZoneToZone(err: Longint↔; date1: Date; time1: Time; zon1: Text; zon2: Text; date2: Date←; time2: Time←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `err` | Longint | ↔  |
+| `date1` | Date | →  |
+| `time1` | Time | →  |
+| `zon1` | Text | →  |
+| `zon2` | Text | →  |
+| `date2` | Date | ←  |
+| `time2` | Time | ←  |
+
+Please refer to the command OCIDateZoneToZone in the documentation provided by Oracle Corp.
+
+### `OCIBindDateByPos`
+
+`OCIBindDateByPos(stmtp: Longint↔; errhp: Longint↔; bindp_out: Longint←; position: Longint; date_ptr: Pointer; time_ptr: Pointer; dty: Longint; ind_ptr: Pointer↔; rlen_ptr: Pointer↔; rcode_ptr: Pointer←; maxarr_len: Longint; mode: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `stmtp` | Longint | ↔  |
+| `errhp` | Longint | ↔  |
+| `bindp_out` | Longint | ←  |
+| `position` | Longint | →  |
+| `date_ptr` | Pointer | →  |
+| `time_ptr` | Pointer | →  |
+| `dty` | Longint | →  |
+| `ind_ptr` | Pointer | ↔  |
+| `rlen_ptr` | Pointer | ↔  |
+| `rcode_ptr` | Pointer | ←  |
+| `maxarr_len` | Longint | →  |
+| `mode` | Longint | →  |
+
+**Returns:** Error code
+
+Binds an Oracle DATE column by position. The 4D date and time are passed as separate pointer parameters and combined into an OCIDate buffer (SQLT_ODT). Added by the clone; not in the 2004 guide.
+
+### `OCIBindDateByName`
+
+`OCIBindDateByName(stmtp: Longint↔; errhp: Longint↔; bindp_out: Longint←; placeholder: Text; date_ptr: Pointer; time_ptr: Pointer; dty: Longint; ind_ptr: Pointer↔; rlen_ptr: Pointer↔; rcode_ptr: Pointer←; maxarr_len: Longint; curelep: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `stmtp` | Longint | ↔  |
+| `errhp` | Longint | ↔  |
+| `bindp_out` | Longint | ←  |
+| `placeholder` | Text | →  |
+| `date_ptr` | Pointer | →  |
+| `time_ptr` | Pointer | →  |
+| `dty` | Longint | →  |
+| `ind_ptr` | Pointer | ↔  |
+| `rlen_ptr` | Pointer | ↔  |
+| `rcode_ptr` | Pointer | ←  |
+| `maxarr_len` | Longint | →  |
+| `curelep` | Longint | →  |
+
+**Returns:** Error code
+
+Binds an Oracle DATE column by placeholder name. Like OCIBindDateByPos but addressed by name. Added by the clone; not in the 2004 guide.
+
+### `OCIDefineDateByPos`
+
+`OCIDefineDateByPos(stmtp: Longint↔; defnpp: Longint↔; errhp: Longint↔; position: Longint; date_ptr: Pointer←; time_ptr: Pointer←; dty: Longint; ind_ptr: Pointer; rlen_ptr: Pointer↔; rcode_ptr: Pointer←; mode: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `stmtp` | Longint | ↔  |
+| `defnpp` | Longint | ↔  |
+| `errhp` | Longint | ↔  |
+| `position` | Longint | →  |
+| `date_ptr` | Pointer | ←  |
+| `time_ptr` | Pointer | ←  |
+| `dty` | Longint | →  |
+| `ind_ptr` | Pointer | →  |
+| `rlen_ptr` | Pointer | ↔  |
+| `rcode_ptr` | Pointer | ←  |
+| `mode` | Longint | →  |
+
+**Returns:** Error code
+
+Defines an Oracle DATE result column by position; the OCIDate is split back into separate 4D date and time pointer outputs on fetch. Added by the clone; not in the 2004 guide.
+
+## Oracle DATE vs 4D Date/Time
+
+Oracle `DATE` carries date *and* time; 4D splits them. The `OCIDate*`
+commands convert and do arithmetic (`OCIDateAddDays`, `OCIDateAddMonths`,
+`OCIDateFromText`, `OCIDateToText`, `OCIDateSysDate`, `OCIDateLastDay`,
+`OCIDateNextDay`, `OCIDateZoneToZone`). For bind/define, use
+`OCIBindDateByPos`/`OCIBindDateByName`/`OCIDefineDateByPos`, which take
+separate 4D date and time pointer parameters.

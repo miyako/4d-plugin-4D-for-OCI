@@ -1,0 +1,82 @@
+---
+title: "Command reference: Transactions"
+description: "start, commit, rollback and two-phase control — signatures, parameters and behavior of the OCI* commands in this group."
+sidebar:
+  order: 3
+editUrl: false
+---
+
+The 6 commands of the *Transactions* group, in manifest order. Parameter descriptions come from the 2004 reference guide and its addendum; signatures reflect this implementation. Commands are thin wrappers over the Oracle Call Interface — see [the user guide](../../guide/) for the handle model and typical flows.
+
+### `OCITransStart`
+
+`OCITransStart(svchp: Longint↔; errhp: Longint↔; timeout: Longint; flags: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `svchp` | Longint | ↔  |
+| `errhp` | Longint | ↔  |
+| `timeout` | Longint | →  |
+| `flags` | Longint | →  |
+
+Please refer to the command OCITransStart in the documentation provided by Oracle Corp.
+
+### `OCITransCommit`
+
+`OCITransCommit(svchp: Longint; errhp: Longint; flags: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `svchp` | Longint | →  |
+| `errhp` | Longint | →  |
+| `flags` | Longint | →  |
+
+Please refer to the command OCITransCommit in the documentation provided by Oracle Corp.
+
+### `OCITransRollback`
+
+`OCITransRollback(svchp: Longint; errhp: Longint; flags: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `svchp` | Longint | →  |
+| `errhp` | Longint | →  |
+| `flags` | Longint | →  |
+
+Please refer to the command OCITransRollback in the documentation provided by Oracle Corp.
+
+### `OCITransPrepare`
+
+`OCITransPrepare(svchp: Longint; errhp: Longint; flags: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `svchp` | Longint | →  |
+| `errhp` | Longint | →  |
+| `flags` | Longint | →  |
+
+Please refer to the command OCITransPrepare in the documentation provided by Oracle Corp.
+
+### `OCITransDetach`
+
+`OCITransDetach(svchp: Longint; errhp: Longint; flags: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `svchp` | Longint | →  |
+| `errhp` | Longint | →  |
+| `flags` | Longint | →  |
+
+Please refer to the command OCITransDetach in the documentation provided by Oracle Corp.
+
+### `OCITransForget`
+
+`OCITransForget(svchp: Longint; errhp: Longint; flags: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `svchp` | Longint | →  |
+| `errhp` | Longint | →  |
+| `flags` | Longint | →  |
+
+Please refer to the command OCITransForget in the documentation provided by Oracle Corp.

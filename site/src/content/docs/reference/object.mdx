@@ -1,0 +1,50 @@
+---
+title: "Command reference: Objects"
+description: "type lookup and object instantiation — signatures, parameters and behavior of the OCI* commands in this group."
+sidebar:
+  order: 14
+editUrl: false
+---
+
+The 2 commands of the *Objects* group, in manifest order. Parameter descriptions come from the 2004 reference guide and its addendum; signatures reflect this implementation. Commands are thin wrappers over the Oracle Call Interface — see [the user guide](../../guide/) for the handle model and typical flows.
+
+### `OCITypeByName`
+
+`OCITypeByName(envhp: Longint; errhp: Longint↔; svchp: Longint; schema: Text; type_name: Text; tdo_out: Longint←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `envhp` | Longint | →  |
+| `errhp` | Longint | ↔  |
+| `svchp` | Longint | →  |
+| `schema` | Text | →  |
+| `type_name` | Text | →  |
+| `tdo_out` | Longint | ←  |
+
+**Returns:** Error code
+
+Resolves an Oracle object/collection type name to a TDO handle (pinned for the session). Requires an environment created with OCI_OBJECT mode. Added by the clone; not in the 2004 guide.
+
+### `OCIObjectNew`
+
+`OCIObjectNew(envhp: Longint; errhp: Longint↔; svchp: Longint; typecode: Longint; tdo: Longint; instance_out: Longint←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `envhp` | Longint | →  |
+| `errhp` | Longint | ↔  |
+| `svchp` | Longint | →  |
+| `typecode` | Longint | →  |
+| `tdo` | Longint | →  |
+| `instance_out` | Longint | ←  |
+
+**Returns:** Error code
+
+Creates a new Oracle object or collection instance for the session. Collection typecodes yield handles usable by the OCIColl*/OCIIter*/OCITable* commands. Added by the clone; not in the 2004 guide.
+
+## Object types and instances
+
+`OCITypeByName` resolves a schema.type name to a TDO handle (requires an
+`OCI_OBJECT`-mode environment); `OCIObjectNew` instantiates it for the
+session. For collection typecodes the result is usable by every
+`OCIColl*`/`OCIIter*`/`OCITable*` command.

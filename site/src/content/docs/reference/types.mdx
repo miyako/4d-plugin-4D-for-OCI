@@ -1,0 +1,79 @@
+---
+title: "Command reference: Type cache"
+description: "object-cache pin, mark, refresh and flush — signatures, parameters and behavior of the OCI* commands in this group."
+sidebar:
+  order: 5
+editUrl: false
+---
+
+The 5 commands of the *Type cache* group, in manifest order. Parameter descriptions come from the 2004 reference guide and its addendum; signatures reflect this implementation. Commands are thin wrappers over the Oracle Call Interface — see [the user guide](../../guide/) for the handle model and typical flows.
+
+### `OCICacheFlush`
+
+`OCICacheFlush(env: Longint↔; err: Longint↔; svc: Longint; ref: Longint←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `err` | Longint | ↔  |
+| `svc` | Longint | →  |
+| `ref` | Longint | ←  |
+
+Please refer to the command OCICacheFlush in the documentation provided by Oracle Corp.
+
+### `OCICacheFree`
+
+`OCICacheFree(env: Longint↔; err: Longint↔; svc: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `err` | Longint | ↔  |
+| `svc` | Longint | →  |
+
+Please refer to the command OCICacheFree in the documentation provided by Oracle Corp.
+
+### `OCICacheRefresh`
+
+`OCICacheRefresh(envhp: Longint; errhp: Longint↔; svchp: Longint; option: Longint; context: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `envhp` | Longint | →  |
+| `errhp` | Longint | ↔  |
+| `svchp` | Longint | →  |
+| `option` | Longint | →  |
+| `context` | Longint | →  |
+
+### `OCICacheUnmark`
+
+`OCICacheUnmark(env: Longint↔; err: Longint↔; svc: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `err` | Longint | ↔  |
+| `svc` | Longint | →  |
+
+Please refer to the command OCICacheUnmark in the documentation provided by Oracle Corp.
+
+### `OCICacheUnpin`
+
+`OCICacheUnpin(env: Longint↔; err: Longint↔; svc: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `err` | Longint | ↔  |
+| `svc` | Longint | →  |
+
+Please refer to the command OCICacheUnpin in the documentation provided by Oracle Corp.
+
+## Object-cache control
+
+`OCICache*` commands manage the OCI object cache for a service context:
+`OCICacheRefresh`/`OCICacheFlush`/`OCICacheFree` refresh or release cached
+objects, `OCICacheUnmark`/`OCICacheUnpin` drop pin/mark state. They matter
+once you work with object and collection types — see
+[Collections, iterators and tables](../../docs/collections/) for the full
+object-model workflow.

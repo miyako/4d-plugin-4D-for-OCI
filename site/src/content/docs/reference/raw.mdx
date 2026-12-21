@@ -1,0 +1,87 @@
+---
+title: "Command reference: RAW"
+description: "OCIRaw allocation, assignment and pointer access — signatures, parameters and behavior of the OCI* commands in this group."
+sidebar:
+  order: 10
+editUrl: false
+---
+
+The 6 commands of the *RAW* group, in manifest order. Parameter descriptions come from the 2004 reference guide and its addendum; signatures reflect this implementation. Commands are thin wrappers over the Oracle Call Interface — see [the user guide](../../guide/) for the handle model and typical flows.
+
+### `OCIRawAllocSize`
+
+`OCIRawAllocSize(envhp: Longint; errhp: Longint↔; raw_handle: Longint↔; alloc_size_out: Longint←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `envhp` | Longint | →  |
+| `errhp` | Longint | ↔  |
+| `raw_handle` | Longint | ↔  |
+| `alloc_size_out` | Longint | ←  |
+
+### `OCIRawAssignBytes`
+
+`OCIRawAssignBytes(env: Longint↔; err: Longint↔; rhs: Blob; lhs: Longint↔) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `err` | Longint | ↔  |
+| `rhs` | Blob | →  |
+| `lhs` | Longint | ↔  |
+
+Please refer to the command OCIRawAssignBytes in the documentation provided by Oracle Corp.
+
+### `OCIRawAssignRaw`
+
+`OCIRawAssignRaw(env: Longint↔; err: Longint↔; rhs: Longint; lhs: Longint↔) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `err` | Longint | ↔  |
+| `rhs` | Longint | →  |
+| `lhs` | Longint | ↔  |
+
+Please refer to the command OCIRawAssignRaw in the documentation provided by Oracle Corp.
+
+### `OCIRawPtr`
+
+`OCIRawPtr(env: Longint↔; raw: Longint) : Blob`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `raw` | Longint | →  |
+
+Please refer to the command OCIRawPtr in the documentation provided by Oracle Corp.
+
+### `OCIRawResize`
+
+`OCIRawResize(env: Longint↔; err: Longint↔; new_size: Longint; raw: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `err` | Longint | ↔  |
+| `new_size` | Longint | →  |
+| `raw` | Longint | →  |
+
+Please refer to the command OCIRawResize in the documentation provided by Oracle Corp.
+
+### `OCIRawSize`
+
+`OCIRawSize(env: Longint↔; raw: Longint↔) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `raw` | Longint | ↔  |
+
+Please refer to the command OCIRawSize in the documentation provided by Oracle Corp.
+
+## RAW values
+
+`OCIRaw*` commands wrap Oracle `RAW`/`LONG RAW` values: allocate a sized
+buffer (`OCIRawAllocSize`), assign bytes or another RAW, resize, and read
+the raw pointer (`OCIRawPtr`) for byte-level access.

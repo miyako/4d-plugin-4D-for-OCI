@@ -1,0 +1,48 @@
+---
+title: User guide
+description: "Connect to Oracle through the OCI* commands — environment setup, handles, statements, binds and fetches."
+---
+
+The plug-in is a thin layer over the **Oracle Call Interface**: each `OCI*`
+command wraps the corresponding OCI function, with OCI pointers hidden
+behind Longint handle IDs. This guide walks the common flows; every
+command's signature is in the [command reference](../reference/).
+
+## The handle model
+
+Everything OCI is a pointer. The plugin keeps an internal **handle table**
+and hands 4D small integer IDs instead:
+
+| You create | With | ID type |
+|---|---|---|
+| Environment | `OCIEnvCreate` | env handle |
+| Error handle | `OCIHandleAlloc($envhp; $errhp; OCI_HTYPE_ERROR)` | error handle |
+| Service context | `OCILogon` (or `OCIHandleAlloc` + attach/session) | svchp |
+| Statement | `OCIHandleAlloc($envhp; $stmtp; OCI_HTYPE_STMT)` | stmtp |
+| LOB locator, descriptor, OCINumber… | various commands | handle IDs |
+
+Pass `0` where a handle is optional. Always check the `Longint` return —
+`OCI_SUCCESS` (0) and `OCI_SUCCESS_WITH_INFO` are good; `OCI_ERROR` and
+friends mean failure. Read the Oracle message with `OCIErrorGet`.
+
+## Typical flow
+
+1. `OCIEnvCreate` once per session.
+2. Allocate an `OCI_HTYPE_ERROR` handle — nearly every command needs one.
+3. `OCILogon(envhp; errhp; svchp; user; password; dbname)` → service
+   context, or attach to a server and begin a session for advanced cases.
+4. Allocate a statement handle, `OCIStmtPrepare` SQL, bind inputs
+   (`OCIBindByPos`/`OCIBindByName`), define outputs
+   (`OCIDefineByPos`/`OCIDefineDateByPos`), `OCIStmtExecute`, then loop
+   `OCIStmtFetch`.
+5. `OCILogoff`/`OCIHandleFree`/`OCITerminate` to release.
+
+## Pages
+
+- [Connecting](./connecting/) — environment modes, logon variants, TNS and
+  Instant Client setup.
+- [Statements and binds](./statements/) — prepare/execute/fetch, positional
+  and named binds, output defines, transactions.
+- [LOBs and objects](./lobs/) — LOB locators and files, temporary LOBs,
+  OCINumber, dates, REF/RAW, collections and iterators.
+- [Errors](./errors/) — status codes, OCIErrorGet, OCIOnErrCall.

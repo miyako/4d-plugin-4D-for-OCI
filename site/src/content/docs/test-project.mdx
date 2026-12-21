@@ -1,0 +1,27 @@
+---
+title: Test project
+description: "A 4D project with test methods for all 147 commands, exercised in CI on macOS and Windows."
+---
+
+The repository ships a complete 4D test project at
+`4D-for-OCI/4D-for-OCI-test/` — open it in 4D v21+ and run `test_all`.
+
+## What it covers
+
+Sixteen test methods, one per command group, using `ASSERT` for checks:
+
+- **Phase 1** — extras, handles, error, connection, attr, stmt,
+  transaction, describe, server
+- **Phase 2** — math, cache, lob
+- **Phase 3** — date, ref, raw, collection
+
+Many tests need no live database: they verify handle-table behavior,
+null-handle guards, statement preparation and parameter marshaling
+against the Instant Client alone. Tests that need a server skip or assert
+on connection failure paths when `ORACLE_*`/TNS isn't configured.
+
+## In CI
+
+`build.yml` compiles the plugin and runs the bundle verification on every
+push and PR for both macOS (arm64) and Windows (x64). `release.yml` builds
+the signed, notarized release artifacts on demand.

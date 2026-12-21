@@ -1,0 +1,112 @@
+---
+title: "Command reference: Collections"
+description: "OCIColl append, assign, element access and trim — signatures, parameters and behavior of the OCI* commands in this group."
+sidebar:
+  order: 11
+editUrl: false
+---
+
+The 7 commands of the *Collections* group, in manifest order. Parameter descriptions come from the 2004 reference guide and its addendum; signatures reflect this implementation. Commands are thin wrappers over the Oracle Call Interface — see [the user guide](../../guide/) for the handle model and typical flows.
+
+### `OCICollAppend`
+
+`OCICollAppend(env: Longint↔; err: Longint↔; elem: Longint; elemind: Longint; coll: Longint↔) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `err` | Longint | ↔  |
+| `elem` | Longint | →  |
+| `elemind` | Longint | →  |
+| `coll` | Longint | ↔  |
+
+Please refer to the command OCICollAppend in the documentation provided by Oracle Corp.
+
+### `OCICollAssign`
+
+`OCICollAssign(env: Longint↔; err: Longint↔; rhs: Longint; lhs: Longint←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `err` | Longint | ↔  |
+| `rhs` | Longint | →  |
+| `lhs` | Longint | ←  |
+
+Please refer to the command OCICollAssign in the documentation provided by Oracle Corp.
+
+### `OCICollAssignElem`
+
+`OCICollAssignElem(env: Longint↔; err: Longint↔; index: Longint; elem: Longint; elemind: Longint; coll: Longint↔) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `err` | Longint | ↔  |
+| `index` | Longint | →  |
+| `elem` | Longint | →  |
+| `elemind` | Longint | →  |
+| `coll` | Longint | ↔  |
+
+Please refer to the command OCICollAssignElem in the documentation provided by Oracle Corp.
+
+### `OCICollGetElem`
+
+`OCICollGetElem(env: Longint↔; err: Longint↔; coll: Longint; index: Longint; exists: Longint←; elem: Longint←; elemind: Longint←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `err` | Longint | ↔  |
+| `coll` | Longint | →  |
+| `index` | Longint | →  |
+| `exists` | Longint | ←  |
+| `elem` | Longint | ←  |
+| `elemind` | Longint | ←  |
+
+Please refer to the command OCICollGetElem in the documentation provided by Oracle Corp.
+
+### `OCICollMax`
+
+`OCICollMax(env: Longint↔; coll: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `coll` | Longint | →  |
+
+Please refer to the command OCICollMax in the documentation provided by Oracle Corp.
+
+### `OCICollSize`
+
+`OCICollSize(env: Longint↔; err: Longint↔; coll: Longint; size: Longint←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `err` | Longint | ↔  |
+| `coll` | Longint | →  |
+| `size` | Longint | ←  |
+
+Please refer to the command OCICollSize in the documentation provided by Oracle Corp.
+
+### `OCICollTrim`
+
+`OCICollTrim(env: Longint↔; err: Longint↔; trim_num: Longint; coll: Longint↔) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `err` | Longint | ↔  |
+| `trim_num` | Longint | →  |
+| `coll` | Longint | ↔  |
+
+Please refer to the command OCICollTrim in the documentation provided by Oracle Corp.
+
+## VARRAYs and nested tables
+
+A collection instance (from `OCIObjectNew` with a collection typecode, or
+defined/fetched from a column) supports `OCICollAppend`,
+`OCICollAssignElem`, `OCICollGetElem`, `OCICollAssign`, `OCICollSize`,
+`OCICollMax` and `OCICollTrim`. Elements are themselves handles — for
+scalar collections they are `OCINumber`/RAW/DATE handles.

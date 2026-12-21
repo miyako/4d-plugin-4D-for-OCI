@@ -1,0 +1,271 @@
+---
+title: "Command reference: Statements and attributes"
+description: "prepare, bind, define, fetch, errors and describes — signatures, parameters and behavior of the OCI* commands in this group."
+sidebar:
+  order: 2
+editUrl: false
+---
+
+The 17 commands of the *Statements and attributes* group, in manifest order. Parameter descriptions come from the 2004 reference guide and its addendum; signatures reflect this implementation. Commands are thin wrappers over the Oracle Call Interface — see [the user guide](../../guide/) for the handle model and typical flows.
+
+### `OCIAttrGetVal`
+
+`OCIAttrGetVal(trgthndlp: Longint; attributep: Longint←; attrtype: Longint; errhp: Longint↔) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `trgthndlp` | Longint | →  |
+| `attributep` | Longint | ←  |
+| `attrtype` | Longint | →  |
+| `errhp` | Longint | ↔  |
+
+Please refer to the command OCIAttrGet in the documentation provided by Oracle Corp.
+
+### `OCIAttrGetText`
+
+`OCIAttrGetText(trgthndlp: Longint; attributep: Pointer←; attrtype: Longint; errhp: Longint↔) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `trgthndlp` | Longint | →  |
+| `attributep` | Pointer | ←  |
+| `attrtype` | Longint | →  |
+| `errhp` | Longint | ↔  |
+
+Please refer to the command OCIAttrGet in the documentation provided by Oracle Corp.
+
+### `OCIAttrSetVal`
+
+`OCIAttrSetVal(trgthndlp: Longint↔; attributep: Longint; attrtype: Longint; errhp: Longint↔) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `trgthndlp` | Longint | ↔  |
+| `attributep` | Longint | →  |
+| `attrtype` | Longint | →  |
+| `errhp` | Longint | ↔  |
+
+Please refer to the command OCIAttrSet in the documentation provided by Oracle Corp.
+
+### `OCIAttrSetText`
+
+`OCIAttrSetText(trgthndlp: Longint↔; attributep: Text; attrtype: Longint; errhp: Longint↔) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `trgthndlp` | Longint | ↔  |
+| `attributep` | Text | →  |
+| `attrtype` | Longint | →  |
+| `errhp` | Longint | ↔  |
+
+Please refer to the command OCIAttrSet in the documentation provided by Oracle Corp.
+
+### `OCIDescriptorAlloc`
+
+`OCIDescriptorAlloc(parenth: Longint; descpp: Longint←; type: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `parenth` | Longint | →  |
+| `descpp` | Longint | ←  |
+| `type` | Longint | →  |
+
+Please refer to the command OCIDescriptorAlloc in the documentation provided by Oracle Corp.
+
+### `OCIDescriptorFree`
+
+`OCIDescriptorFree(descp: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `descp` | Longint | →  |
+
+Please refer to the command OCIDescriptorFree in the documentation provided by Oracle Corp.
+
+### `OCIErrorGet`
+
+`OCIErrorGet(hndlp: Longint; recordno: Longint; errcodep: Longint←; bufp: Pointer←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `hndlp` | Longint | →  |
+| `recordno` | Longint | →  |
+| `errcodep` | Longint | ←  |
+| `bufp` | Pointer | ←  |
+
+Please refer to the command OCIErrorGet in the documentation provided by Oracle Corp.
+
+### `OCIServerVersion`
+
+`OCIServerVersion(hndlp: Longint; errhp: Longint; bufp: Pointer) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `hndlp` | Longint | →  |
+| `errhp` | Longint | →  |
+| `bufp` | Pointer | →  |
+
+Please refer to the command OCIServerVersion in the documentation provided by Oracle Corp.
+
+### `OCIStmtPrepare`
+
+`OCIStmtPrepare(stmtp: Longint; errhp: Longint; stmt: Text; mode: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `stmtp` | Longint | →  |
+| `errhp` | Longint | →  |
+| `stmt` | Text | →  |
+| `mode` | Longint | →  |
+
+Please refer to the command OCIStmtPrepare in the documentation provided by Oracle Corp.
+
+### `OCIStmtExecute`
+
+`OCIStmtExecute(svchp: Longint↔; stmtp: Longint↔; errhp: Longint↔; iters: Longint; rowoff: Longint; snap_in: Longint; snap_out: Longint←; mode: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `svchp` | Longint | ↔  |
+| `stmtp` | Longint | ↔  |
+| `errhp` | Longint | ↔  |
+| `iters` | Longint | →  |
+| `rowoff` | Longint | →  |
+| `snap_in` | Longint | →  |
+| `snap_out` | Longint | ←  |
+| `mode` | Longint | →  |
+
+Please refer to the command OCIStmtExecute in the documentation provided by Oracle Corp.
+
+### `OCIStmtFetch`
+
+`OCIStmtFetch(stmtp: Longint; errhp: Longint; nrows: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `stmtp` | Longint | →  |
+| `errhp` | Longint | →  |
+| `nrows` | Longint | →  |
+
+Please refer to the command OCIStmtFetch in the documentation provided by Oracle Corp.
+
+### `OCIStmtGetBindInfo`
+
+`OCIStmtGetBindInfo(stmtp: Longint↔; errhp: Longint↔; found_out: Longint←; max_binds: Longint; names_ptr: Pointer←; schemas_ptr: Pointer←; ind_names_ptr: Pointer←; dups_ptr: Pointer←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `stmtp` | Longint | ↔  |
+| `errhp` | Longint | ↔  |
+| `found_out` | Longint | ←  |
+| `max_binds` | Longint | →  |
+| `names_ptr` | Pointer | ←  |
+| `schemas_ptr` | Pointer | ←  |
+| `ind_names_ptr` | Pointer | ←  |
+| `dups_ptr` | Pointer | ←  |
+
+> The clone returns the bind count plus four pointer-receivers for names, schemas, indicator names and duplicates; the 2004 guide documents a different signature.
+
+### `OCIBindByPos`
+
+`OCIBindByPos(stmtp: Longint↔; bindpp: Longint↔; errhp: Longint↔; position: Longint; valuep: Pointer↔; dty: Longint; indp: Pointer↔; alenp: Pointer↔; rcodep: Pointer←; maxarr_len: Longint; mode: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `stmtp` | Longint | ↔  |
+| `bindpp` | Longint | ↔  |
+| `errhp` | Longint | ↔  |
+| `position` | Longint | →  |
+| `valuep` | Pointer | ↔  |
+| `dty` | Longint | →  |
+| `indp` | Pointer | ↔  |
+| `alenp` | Pointer | ↔  |
+| `rcodep` | Pointer | ←  |
+| `maxarr_len` | Longint | →  |
+| `mode` | Longint | →  |
+
+Please refer to the command OCIBindByPos in the documentation provided by Oracle Corp.
+
+### `OCIBindByName`
+
+`OCIBindByName(stmtp: Longint↔; bindpp: Longint↔; errhp: Longint↔; placeholder: Text; valuep: Pointer↔; dty: Longint; indp: Pointer↔; alenp: Pointer↔; rcodep: Pointer←; maxarr_len: Longint; mode: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `stmtp` | Longint | ↔  |
+| `bindpp` | Longint | ↔  |
+| `errhp` | Longint | ↔  |
+| `placeholder` | Text | →  |
+| `valuep` | Pointer | ↔  |
+| `dty` | Longint | →  |
+| `indp` | Pointer | ↔  |
+| `alenp` | Pointer | ↔  |
+| `rcodep` | Pointer | ←  |
+| `maxarr_len` | Longint | →  |
+| `mode` | Longint | →  |
+
+Please refer to the command OCIBindByName in the documentation provided by Oracle Corp.
+
+### `OCIDefineByPos`
+
+`OCIDefineByPos(stmtp: Longint↔; defnnpp: Longint↔; errhp: Longint↔; position: Longint; valuep: Pointer↔; dty: Longint; indp: Pointer; rlenp: Pointer↔; rcodep: Pointer←; mode: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `stmtp` | Longint | ↔  |
+| `defnnpp` | Longint | ↔  |
+| `errhp` | Longint | ↔  |
+| `position` | Longint | →  |
+| `valuep` | Pointer | ↔  |
+| `dty` | Longint | →  |
+| `indp` | Pointer | →  |
+| `rlenp` | Pointer | ↔  |
+| `rcodep` | Pointer | ←  |
+| `mode` | Longint | →  |
+
+Please refer to the command OCIDefineByPos in the documentation provided by Oracle Corp.
+
+### `OCIDescribeAnyText`
+
+`OCIDescribeAnyText(svchp: Longint; errhp: Longint; objname: Text; objptr_typ: Longint; info_level: Longint; objtyp: Longint; dschp: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `svchp` | Longint | →  |
+| `errhp` | Longint | →  |
+| `objname` | Text | →  |
+| `objptr_typ` | Longint | →  |
+| `info_level` | Longint | →  |
+| `objtyp` | Longint | →  |
+| `dschp` | Longint | →  |
+
+Please refer to the command OCIDescribeAnyText in the documentation provided by Oracle Corp.
+
+### `OCIDescribeAnyVal`
+
+`OCIDescribeAnyVal(svchp: Longint; errhp: Longint; objptr: Longint; objptr_typ: Longint; info_level: Longint; objtyp: Longint; dschp: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `svchp` | Longint | →  |
+| `errhp` | Longint | →  |
+| `objptr` | Longint | →  |
+| `objptr_typ` | Longint | →  |
+| `info_level` | Longint | →  |
+| `objtyp` | Longint | →  |
+| `dschp` | Longint | →  |
+
+Please refer to the command OCIDescribeAny in the documentation provided by Oracle Corp.
+
+## Statements, binds and defines
+
+The flow mirrors OCI: allocate a statement handle (`OCIHandleAlloc` with
+`OCI_HTYPE_STMT`), `OCIStmtPrepare` the SQL, `OCIBindByPos`/`OCIBindByName`
+(or the `*Date*` variants for DATE columns) input values, `OCIStmtExecute`,
+then `OCIStmtFetch` — each fetched row writes back into the variables
+registered with `OCIDefineByPos`/`OCIDefineDateByPos`.
+
+`OCIErrorGet` reads the Oracle error number/message off an error handle;
+`OCIStmtGetBindInfo`, `OCIDescribeAnyText`/`OCIDescribeAnyVal` and the
+`OCIAttrGet*`/`OCIAttrSet*` commands expose metadata and attributes.
+`OCIServerVersion` returns the connected database version.

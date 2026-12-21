@@ -1,0 +1,41 @@
+---
+title: Security
+description: "Signed and notarized releases, Authenticode for every Windows binary, credential handling and the Oracle Instant Client license."
+---
+
+## Release signing
+
+Every published release goes through the same pipeline:
+
+- **Windows**: all five PE files — `4D-for-OCI.4DX`, `oci.dll`,
+  `orannz.dll`, `orasql.dll` and the ~302 MiB `oraociei.dll` Instant
+  Client runtime — are Authenticode-signed by a central Azure Trusted
+  Signing service, timestamped, and verified against per-run evidence
+  before packaging.
+- **macOS**: the `.bundle` is signed with a Developer ID certificate and
+  notarized by Apple; the dmg is stapled.
+- **Checksums**: `SHA256SUMS` ships with every release.
+
+## Credentials
+
+Usernames and passwords are passed as 4D Text to `OCILogon`, converted to
+UTF-8 in memory and handed to OCI. They are never written to logs,
+diagnostics or the release artifacts. Prefer TNS/AZD connect descriptors
+with wallet-based or OS authentication (`OCI_CRED_OS`, external
+credentials) where your site policy requires it.
+
+## Dependencies and licensing
+
+The plugin is MIT licensed. It dynamically links the **Oracle Instant
+Client**, which is distributed under Oracle's own license (OTN) — the
+`oracle/` directory in the repository documents where the binaries come
+from. The Instant Client is *not* part of the plugin's MIT grant; the
+Windows runtime DLLs ship inside the bundle for convenience, while macOS
+users install the client separately.
+
+## Reporting issues
+
+Security issues in the plugin itself: open a private
+[GitHub security advisory](https://github.com/miyako/4d-plugin-4D-for-OCI/security/advisories/new).
+Vulnerabilities in Oracle Instant Client should go to Oracle's Critical
+Patch Update process.

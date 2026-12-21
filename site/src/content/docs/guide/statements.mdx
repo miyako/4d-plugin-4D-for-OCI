@@ -1,0 +1,61 @@
+---
+title: Statements and binds
+description: "Prepare, bind, define, execute and fetch — positional and named parameters, output columns and transactions."
+---
+
+## Statement lifecycle
+
+```4d
+$status:=OCIHandleAlloc($envhp; $stmtp; OCI_HTYPE_STMT)
+$status:=OCIStmtPrepare($stmtp; $errhp; "SELECT employee_id, last_name FROM employees WHERE department_id = :1"; OCI_NTV_SYNTAX)
+$status:=OCIStmtExecute($svchp; $stmtp; $errhp; 0; 0; 0; 0; OCI_DEFAULT)
+Repeat
+  $status:=OCIStmtFetch($stmtp; $errhp; 1)
+Until ($status#OCI_SUCCESS)
+```
+
+- `OCIStmtPrepare(stmtp; errhp; sql; language)` — `language` is
+  `OCI_NTV_SYNTAX` for plain SQL.
+- `OCIStmtExecute(svchp; stmtp; errhp; iters; rowoff; snap_in; snap_out; mode)`
+  — pass `0` for iterations/offsets and snapshots unless you need array DML
+  or flashback; `mode` is `OCI_DEFAULT` or `OCI_DESCRIBE_ONLY` etc.
+- `OCIStmtFetch(stmtp; errhp; nrows)` — `OCI_SUCCESS` per row batch,
+  `OCI_NO_DATA` at the end. After each successful fetch the plugin writes
+  defined column buffers back into your 4D variables.
+
+## Binding inputs
+
+Bind by position or by name:
+
+```4d
+$status:=OCIBindByPos($stmtp; $bindp; $errhp; 1; $dept; SQLT_NUM)
+$status:=OCIBindByName($stmtp; $bindp; $errhp; ":dept"; $dept; SQLT_NUM)
+```
+
+`dty` is an OCI datatype constant (`SQLT_NUM`, `SQLT_STR`, `SQLT_ODT`, …)
+from `constants.xlf`. Pointer parameters (`valuep`, `indp`, `rlenp`,
+`rcodep`) let advanced code share buffers; the simple form passes 4D
+variables directly.
+
+**Dates** need the dedicated commands because Oracle `DATE` carries time:
+`OCIBindDateByPos`/`OCIBindDateByName` take separate 4D Date and Time
+pointer parameters.
+
+## Defining outputs
+
+`OCIDefineByPos` (and `OCIDefineDateByPos` for DATE columns) registers a
+result column so each fetch writes into your variable. Field order is
+1-based, matching the select list.
+
+`OCIStmtGetBindInfo` reports the statement's bind variables — count plus
+names, schemas, indicator names and duplicates through pointer outputs.
+`OCIDescribeAnyText`/`OCIDescribeAnyVal` describe schema objects;
+`OCIAttrGet*`/`OCIAttrSet*` read and write handle attributes;
+`OCIServerVersion` returns the database version.
+
+## Transactions and breaks
+
+`OCITransStart`/`OCITransCommit`/`OCITransRollback` wrap units of work;
+see the [transaction reference](../../reference/transaction/). `OCIBreak`
+cancels a running operation on any handle; `OCIReset` resets a statement
+or session to a clean state.

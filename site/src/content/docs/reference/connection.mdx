@@ -1,0 +1,194 @@
+---
+title: "Command reference: Connection"
+description: "environment, handles, logon and session control — signatures, parameters and behavior of the OCI* commands in this group."
+sidebar:
+  order: 1
+editUrl: false
+---
+
+The 14 commands of the *Connection* group, in manifest order. Parameter descriptions come from the 2004 reference guide and its addendum; signatures reflect this implementation. Commands are thin wrappers over the Oracle Call Interface — see [the user guide](../../guide/) for the handle model and typical flows.
+
+### `OCIEnvCreate`
+
+`OCIEnvCreate(envhpp: Longint←; mode: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `envhpp` | Longint | ←  |
+| `mode` | Longint | →  |
+
+Please refer to the command OCIEnvCreate in the documentation provided by Oracle Corp.
+
+### `OCIHandleAlloc`
+
+`OCIHandleAlloc(parenth: Longint; hndlpp: Longint←; type: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `parenth` | Longint | →  |
+| `hndlpp` | Longint | ←  |
+| `type` | Longint | →  |
+
+Please refer to the command OCIHandleAlloc in the documentation provided by Oracle Corp.
+
+### `OCIHandleFree`
+
+`OCIHandleFree(hndlp: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `hndlp` | Longint | →  |
+
+Please refer to the command OCIHandleFree in the documentation provided by Oracle Corp.
+
+### `OCIServerAttach`
+
+`OCIServerAttach(srvhp: Longint↔; errhp: Longint↔; mode: Text) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `srvhp` | Longint | ↔  |
+| `errhp` | Longint | ↔  |
+| `mode` | Text | →  |
+
+Please refer to the command OCIServerAttach in the documentation provided by Oracle Corp.
+
+### `OCIServerDetach`
+
+`OCIServerDetach(srvhp: Longint; errhp: Longint↔) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `srvhp` | Longint | →  |
+| `errhp` | Longint | ↔  |
+
+Please refer to the command OCIServerDetach in the documentation provided by Oracle Corp.
+
+### `OCISessionBegin`
+
+`OCISessionBegin(svchp: Longint; errhp: Longint; usrhp: Longint↔; credt: Longint; mode: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `svchp` | Longint | →  |
+| `errhp` | Longint | →  |
+| `usrhp` | Longint | ↔  |
+| `credt` | Longint | →  |
+| `mode` | Longint | →  |
+
+Please refer to the command OCISessionBegin in the documentation provided by Oracle Corp.
+
+### `OCISessionEnd`
+
+`OCISessionEnd(svchp: Longint↔; errhp: Longint↔; mode: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `svchp` | Longint | ↔  |
+| `errhp` | Longint | ↔  |
+| `mode` | Longint | →  |
+
+Please refer to the command OCISessionEnd in the documentation provided by Oracle Corp.
+
+### `OCILogon`
+
+`OCILogon(envhp: Longint; errhp: Longint↔; svchp: Longint↔; username: Text; password: Text; dbname: Text) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `envhp` | Longint | →  |
+| `errhp` | Longint | ↔  |
+| `svchp` | Longint | ↔  |
+| `username` | Text | →  |
+| `password` | Text | →  |
+| `dbname` | Text | →  |
+
+Please refer to the command OCILogon in the documentation provided by Oracle Corp.
+
+### `OCILogoff`
+
+`OCILogoff(svchp: Longint; errhp: Longint↔) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `svchp` | Longint | →  |
+| `errhp` | Longint | ↔  |
+
+Please refer to the command OCILogoff in the documentation provided by Oracle Corp.
+
+### `OCIBreak`
+
+`OCIBreak(hndlp: Longint↔; errhp: Longint↔) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `hndlp` | Longint | ↔  |
+| `errhp` | Longint | ↔  |
+
+Please refer to the command OCIBreak in the documentation provided by Oracle Corp.
+
+### `OCIReset`
+
+`OCIReset(hndlp: Longint; errhp: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `hndlp` | Longint | →  |
+| `errhp` | Longint | →  |
+
+Please refer to the command OCIReset in the documentation provided by Oracle Corp.
+
+### `OCIParamGet`
+
+`OCIParamGet(hndlp: Longint; errhp: Longint↔; parmdpp: Longint←; pos: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `hndlp` | Longint | →  |
+| `errhp` | Longint | ↔  |
+| `parmdpp` | Longint | ←  |
+| `pos` | Longint | →  |
+
+Please refer to the command OCIParamGet in the documentation provided by Oracle Corp.
+
+### `OCIParamSet`
+
+`OCIParamSet(hndlp: Longint↔; errhp: Longint↔; dscp: Longint; pos: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `hndlp` | Longint | ↔  |
+| `errhp` | Longint | ↔  |
+| `dscp` | Longint | →  |
+| `pos` | Longint | →  |
+
+Please refer to the command OCIParamSet in the documentation provided by Oracle Corp.
+
+### `OCIPasswordChange`
+
+`OCIPasswordChange(svchp: Longint↔; errhp: Longint; user_name: Text; opasswd: Text; npasswd: Text; mode: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `svchp` | Longint | ↔  |
+| `errhp` | Longint | →  |
+| `user_name` | Text | →  |
+| `opasswd` | Text | →  |
+| `npasswd` | Text | →  |
+| `mode` | Longint | →  |
+
+Please refer to the command OCIPasswordChange in the documentation provided by Oracle Corp.
+
+## Handles, not pointers
+
+Every OCI handle (environment, error, server, service context, session,
+statement, descriptor, LOB locator, …) is stored in the plugin's internal
+handle table and exposed to 4D as a **Longint ID**. Pass that ID wherever a
+`Longint` handle parameter is expected; `0` means "no handle". Handles are
+released with `OCIHandleFree` (or implicitly for children when their parent
+is freed) — always free what you allocate.
+
+`OCILogon` returns a *service context* handle; `OCISessionBegin`/`OCISessionEnd`
+manage the session on it. `OCIEnvCreate` must run before any other command;
+`OCITerminate` ends the environment. `OCIOnErrCall` installs a 4D method that
+receives OCI errors (`$1` = error code, `$2` = handle ID).

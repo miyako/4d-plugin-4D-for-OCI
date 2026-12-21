@@ -1,0 +1,37 @@
+---
+title: The command set
+description: "All 147 OCI* commands in 14 groups — from OCILogon to nested-table iterators."
+---
+
+The plugin exposes **147 commands**, grouped in the manifest by theme.
+The [command reference](../../reference/) documents every one with its
+signature and parameters.
+
+## Groups at a glance
+
+| Group | Commands | What it covers |
+|---|---|---|
+| [Connection](../../reference/connection/) | 14 | `OCIEnvCreate`, handle alloc/free, `OCILogon`/`OCILogoff`, server attach/detach, session begin/end, `OCIBreak`, `OCIReset`, `OCIParamGet`/`Set`, `OCIPasswordChange` |
+| [Statements & attributes](../../reference/datatype/) | 17 | `OCIStmtPrepare`/`Execute`/`Fetch`, `OCIBindByPos`/`Name`, `OCIDefineByPos`, `OCIStmtGetBindInfo`, `OCIAttrGet*`/`Set*`, `OCIErrorGet`, `OCIServerVersion`, `OCIDescriptor*`, `OCIDescribeAny*` |
+| [Transactions](../../reference/transaction/) | 6 | `OCITransStart`/`Commit`/`Rollback`/`Prepare`/`Detach`/`Forget` |
+| [Extras](../../reference/extras/) | 5 | `OCITerminate`, `OCIOnErrCall`, `OCIGetTnsnamesPath`, `OCISetEnv`, `OCIGetEnv` |
+| [Type cache](../../reference/types/) | 5 | `OCICacheFlush`/`Free`/`Refresh`/`Unmark`/`Unpin` |
+| [NUMBER math](../../reference/math/) | 24 | `OCINumber*` arithmetic, logs, trig and text conversion — on 4D `Real`s |
+| [LOBs](../../reference/lob/) | 30 | `OCILob*` data commands, the `OCILobFile*` file API, temporary LOBs, buffering, `OCIDuration*` |
+| [Dates](../../reference/date/) | 11 | `OCIDate*` conversion and arithmetic, plus the `*Date*` bind/define variants |
+| [REF](../../reference/ref/) | 7 | `OCIRef*` assign, hex conversion and comparison |
+| [RAW](../../reference/raw/) | 6 | `OCIRaw*` allocation, assignment, resize, size and `OCIRawPtr` (Blob result) |
+| [Collections](../../reference/collection/) | 7 | `OCIColl*` append, assign, element access, size, max, trim |
+| [Iterators](../../reference/iterator/) | 6 | `OCIIter*` create, init, next/prev, current, delete |
+| [Nested tables](../../reference/table/) | 7 | `OCITable*` first/last/next/prev, exists, delete, size |
+| [Objects](../../reference/object/) | 2 | `OCITypeByName`, `OCIObjectNew` |
+
+## Legacy compatibility
+
+Command names and parameter *kinds* follow the 2004 plug-in, with the
+clone's deliberate changes documented per command: `&T` Text replaces the
+old `&S` C-string, `&R` Real replaces `&8`, and OCI pointers are Longint
+handle IDs rather than raw addresses. A handful of signatures were
+simplified (for example `OCILobRead`/`OCILobWrite` take whole Blobs, and
+the `OCINumber*` math commands work on Reals) — each divergence is called
+out in the reference entry.

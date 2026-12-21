@@ -1,0 +1,144 @@
+---
+import { Image } from 'astro:assets';
+import heroArt from '../assets/art/hero.jpg';
+import Icon from './Icon.astro';
+import { href } from './url';
+import data from '../generated/site.json';
+---
+
+<section class="hero ct-bleed" aria-labelledby="hero-title">
+  <Image src={heroArt} alt="" class="bg" widths={[960, 1600, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />
+  <div class="ct-inner grid">
+    <div class="copy">
+      <span class="ct-eyebrow">4D for OCI{data.releaseVersion ? ` ${data.releaseVersion}` : ''} · macOS and Windows</span>
+      <h1 id="hero-title">Oracle Call Interface<br /> <span>for 4D, rebuilt.</span></h1>
+      <p class="sub">
+        A modern clone of the 2004 <em>4D for OCI</em> plug-in: all 147
+        <code>OCI*</code> commands — connections, statements, LOBs, NUMBER
+        math, dates, refs, RAW and object collections — on 64-bit macOS and
+        Windows x64.
+      </p>
+      <div class="ct-actions">
+        <a class="ct-btn ct-btn-primary" href={data.release}><Icon name="download" /> {data.releaseVersion ? `Download v${data.releaseVersion}` : 'Download the latest release'}</a>
+        <a class="ct-btn ct-btn-secondary on-dark" href={href('docs/')}><Icon name="book" /> Read the docs</a>
+      </div>
+      <ul class="badges" aria-label="Platforms">
+        <li>macOS universal (Apple silicon and Intel)</li>
+        <li>Windows x64</li>
+        <li>Plugin signed and notarized, Windows binaries Authenticode-signed</li>
+      </ul>
+    </div>
+    <figure class="shot code-card" aria-label="Example 4D code">
+      <pre><code><span class="c">// Environment, error handle, statement</span>
+$status:=OCIEnvCreate($envhp; OCI_DEFAULT)
+$status:=OCIHandleAlloc($envhp; $errhp; OCI_HTYPE_ERROR)
+$status:=OCIHandleAlloc($envhp; $stmtp; OCI_HTYPE_STMT)
+
+<span class="c">// Prepare, bind and fetch</span>
+$status:=OCIStmtPrepare($stmtp; $errhp; "SELECT employee_id, last_name FROM employees WHERE department_id = :1"; OCI_NTV_SYNTAX)
+$status:=OCIBindByPos($stmtp; $bindp; $errhp; 1; $dept; SQLT_NUM)
+$status:=OCIStmtExecute($svchp; $stmtp; $errhp; 0; 0; 0; 0; OCI_DEFAULT)
+While (OCIStmtFetch($stmtp; $errhp; 1)=OCI_SUCCESS)
+  <span class="c">// defined columns land in your variables</span>
+End while</code></pre>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .hero {
+    color: #f4f5fb;
+    background: #1f1214;
+    overflow: hidden;
+    padding-top: clamp(2.5rem, 6vw, 5rem);
+    margin-top: -1.5rem;
+    isolation: isolate;
+  }
+  .bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 70% 50%;
+    z-index: -1;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, rgb(18 10 12 / 0.92) 0%, rgb(18 10 12 / 0.6) 55%, rgb(18 10 12 / 0.25) 100%);
+  }
+  .grid {
+    display: grid;
+    gap: clamp(2rem, 5vw, 3.5rem);
+    align-items: center;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 64rem) {
+    .grid { grid-template-columns: 1fr 1fr; }
+  }
+  .ct-eyebrow { color: #fecaca; }
+  h1 {
+    font-size: clamp(2.2rem, 5.2vw, 3.8rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    font-weight: 800;
+    margin: 0 0 1.25rem;
+    color: #ffffff;
+  }
+  h1 span {
+    background: linear-gradient(90deg, #fecaca, #fca5a5);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .sub { font-size: clamp(1rem, 1.5vw, 1.15rem); color: #e8d8da; max-width: 36rem; margin: 0; }
+  .sub code { background: rgb(255 255 255 / 0.1); color: #fff; padding: 0.05em 0.35em; border-radius: 0.3em; }
+  .on-dark { color: #ffffff !important; border-color: rgb(255 255 255 / 0.35); }
+  .on-dark:hover { border-color: #ffffff; }
+  .badges {
+    list-style: none;
+    padding: 0;
+    margin: 1.75rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .badges li {
+    margin: 0;
+    font-size: 0.8rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.08);
+    border: 1px solid rgb(255 255 255 / 0.16);
+    color: #f0e2e4;
+  }
+  .shot { margin: 0; }
+  .code-card {
+    margin: 0;
+    border-radius: 0.8rem;
+    border: 1px solid rgb(255 255 255 / 0.18);
+    background: rgb(24 14 16 / 0.85);
+    box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.6), 0 0 0 6px rgb(255 255 255 / 0.04);
+    overflow: hidden;
+  }
+  .code-card::before {
+    content: '';
+    display: block;
+    height: 2.4rem;
+    background: rgb(255 255 255 / 0.05);
+    border-bottom: 1px solid rgb(255 255 255 / 0.1);
+  }
+  .code-card pre {
+    margin: 0;
+    padding: 1.1rem 1.25rem 1.4rem;
+    overflow-x: auto;
+    font-family: var(--sl-font-mono);
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: #f0e2e4;
+  }
+  .code-card .c { color: #a08d90; font-style: italic; }
+</style>

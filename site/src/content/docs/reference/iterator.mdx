@@ -1,0 +1,94 @@
+---
+title: "Command reference: Iterators"
+description: "OCIIter traversal over collections and tables — signatures, parameters and behavior of the OCI* commands in this group."
+sidebar:
+  order: 12
+editUrl: false
+---
+
+The 6 commands of the *Iterators* group, in manifest order. Parameter descriptions come from the 2004 reference guide and its addendum; signatures reflect this implementation. Commands are thin wrappers over the Oracle Call Interface — see [the user guide](../../guide/) for the handle model and typical flows.
+
+### `OCIIterCreate`
+
+`OCIIterCreate(envhp: Longint; errhp: Longint↔; coll: Longint; itr_out: Longint←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `envhp` | Longint | →  |
+| `errhp` | Longint | ↔  |
+| `coll` | Longint | →  |
+| `itr_out` | Longint | ←  |
+
+### `OCIIterDelete`
+
+`OCIIterDelete(env: Longint↔; err: Longint↔; itr: Longint↔) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `err` | Longint | ↔  |
+| `itr` | Longint | ↔  |
+
+Please refer to the command OCIIterDelete in the documentation provided by Oracle Corp.
+
+### `OCIIterInit`
+
+`OCIIterInit(env: Longint↔; err: Longint↔; coll: Longint; itr: Longint↔) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `err` | Longint | ↔  |
+| `coll` | Longint | →  |
+| `itr` | Longint | ↔  |
+
+Please refer to the command OCIIterInit in the documentation provided by Oracle Corp.
+
+### `OCIIterGetCurrent`
+
+`OCIIterGetCurrent(envhp: Longint; errhp: Longint↔; itr: Longint; elem_out: Longint←; elemind_out: Longint←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `envhp` | Longint | →  |
+| `errhp` | Longint | ↔  |
+| `itr` | Longint | →  |
+| `elem_out` | Longint | ←  |
+| `elemind_out` | Longint | ←  |
+
+### `OCIIterNext`
+
+`OCIIterNext(env: Longint↔; err: Longint↔; itr: Longint↔; elem: Longint←; elemind: Longint←; eoc: Longint←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `err` | Longint | ↔  |
+| `itr` | Longint | ↔  |
+| `elem` | Longint | ←  |
+| `elemind` | Longint | ←  |
+| `eoc` | Longint | ←  |
+
+Please refer to the command OCIIterNext in the documentation provided by Oracle Corp.
+
+### `OCIIterPrev`
+
+`OCIIterPrev(env: Longint↔; err: Longint↔; itr: Longint↔; elem: Longint←; elemind: Longint←; boc: Longint←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `err` | Longint | ↔  |
+| `itr` | Longint | ↔  |
+| `elem` | Longint | ←  |
+| `elemind` | Longint | ←  |
+| `boc` | Longint | ←  |
+
+Please refer to the command OCIIterPrev in the documentation provided by Oracle Corp.
+
+## Iterating collections and tables
+
+`OCIIterCreate` builds an iterator over a collection or nested table;
+`OCIIterInit` positions it, then `OCIIterNext`/`OCIIterPrev` walk elements
+and `OCIIterGetCurrent` reads the current one. `OCIIterDelete` releases it —
+it is a child of its collection handle.

@@ -1,0 +1,40 @@
+{
+  "purpose": "Decorative art only (backgrounds and section illustrations). No product UI, text, brands or database imagery: every code sample and document on the site is real repository content.",
+  "generated": "2026-12-21",
+  "service": "OpenRouter Image API",
+  "images": [
+    {
+      "file": "hero.jpg",
+      "used_on": "landing page hero background and social share image (public/og.jpg)",
+      "model": "black-forest-labs/flux-3-image",
+      "aspect_ratio": "21:9",
+      "resolution": "2K",
+      "post_processing": "PNG 3136x1344 converted to JPEG, resized to 2400 px wide",
+      "prompt": "Abstract decorative hero artwork for an Oracle database connectivity software product site: flowing ribbons of warm crimson red and deep burgundy light over a dark charcoal-plum background, suggesting connected data streams and a central glowing core, soft bokeh particles, elegant and minimal, wide cinematic composition. No text, no letters, no numbers, no logos, no user interface, no charts."
+    },
+    {
+      "file": "commands.jpg",
+      "used_on": "landing page coverage section illustration",
+      "model": "black-forest-labs/flux-3-image",
+      "aspect_ratio": "4:3",
+      "resolution": "1K",
+      "post_processing": "PNG 1184x880 converted to JPEG",
+      "prompt": "Abstract isometric composition of floating translucent glass blocks and smooth extruded geometric forms of varying heights, catching warm crimson and burgundy light, with a single deep orange accent, on a pale warm-neutral background, clean studio lighting, minimal and elegant. No text, no letters, no numbers, no logos, no user interface, no screens."
+    },
+    {
+      "file": "data.jpg",
+      "unused": true,
+      "note": "Generated but not referenced by any page; kept for future use."
+    },
+    {
+      "file": "security.jpg",
+      "unused": true,
+      "note": "Generated but not referenced by any page; kept for future use."
+    },
+    {
+      "file": "trust.jpg",
+      "unused": true,
+      "note": "Generated but not referenced by any page; kept for future use."
+    }
+  ]
+}

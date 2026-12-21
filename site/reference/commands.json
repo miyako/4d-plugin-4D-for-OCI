@@ -1,0 +1,5555 @@
+[
+ {
+  "name": "OCIReset",
+  "signature": "OCIReset (hndlp; errhp) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "hndlp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIReset in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCISessionEnd",
+  "signature": "OCISessionEnd (svchp; errhp; mode) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "mode",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCISessionEnd in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCISessionBegin",
+  "signature": "OCISessionBegin (svchp; errhp; usrhp; credt; mode) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "usrhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "credt",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "mode",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCISessionBegin in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIServerDetach",
+  "signature": "OCIServerDetach (srvhp; errhp) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "srvhp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIServerDetach in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIServerAttach",
+  "signature": "OCIServerAttach (srvhp; errhp; mode) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "srvhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "mode",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIServerAttach in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIPasswordChange",
+  "signature": "OCIPasswordChange (svchp; errhp; user_name; opasswd; npasswd; mode) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "user_name",
+    "type": "String",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "opasswd",
+    "type": "String",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "npasswd",
+    "type": "String",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "mode",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIPasswordChange in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIParamSet",
+  "signature": "OCIParamSet (hndlp; errhp; dscp; pos) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "hndlp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "dscp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "pos",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIParamSet in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIParamGet",
+  "signature": "OCIParamGet (hndlp; errhp; parmdpp; pos) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "hndlp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "parmdpp",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   },
+   {
+    "name": "pos",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIParamGet in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCILogon",
+  "signature": "OCILogon (envhp; errhp; svchp; username; password; dbname) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "envhp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "username",
+    "type": "String",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "password",
+    "type": "String",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "dbname",
+    "type": "String",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCILogon in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCILogoff",
+  "signature": "OCILogoff (svchp; errhp) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCILogoff in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIBreak",
+  "signature": "OCIBreak (hndlp; errhp) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "hndlp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIBreak in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCITablePrev",
+  "signature": "OCITablePrev (env; err; index; tbl; prev_index; exists) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "index",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "tbl",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "prev_index",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   },
+   {
+    "name": "exists",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCITablePrev in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCITableNext",
+  "signature": "OCITableNext (env; err; index; tbl; next_index; exists) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "index",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "tbl",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "next_index",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   },
+   {
+    "name": "exists",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCITableNext in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCITableLast",
+  "signature": "OCITableLast (env; err; tbl; indx) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "tbl",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "indx",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCITableLast in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCITableFirst",
+  "signature": "OCITableFirst (env; err; tbl; index) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "tbl",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "index",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCITableFirst in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCITableExists",
+  "signature": "OCITableExists (env; err; tbl; index; exists) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "tbl",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "index",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "exists",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCITableExists in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCITableDelete",
+  "signature": "OCITableDelete (env; err; index; tbl) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "index",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "tbl",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCITableDelete in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIRefToHex",
+  "signature": "OCIRefToHex (env; err; ref; hex) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "ref",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "hex",
+    "type": "String",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIRefToHex in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIRefIsNull",
+  "signature": "OCIRefIsNull (env; ref) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "ref",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIRefIsNull in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIRefIsEqual",
+  "signature": "OCIRefIsEqual (env; x; y) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "x",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "y",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIRefIsEqual in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIRefHexSize",
+  "signature": "OCIRefHexSize (env; ref) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "ref",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIRefHexSize in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIRefFromHex",
+  "signature": "OCIRefFromHex (env; err; svc; hex; ref) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "svc",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "hex",
+    "type": "String",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "ref",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIRefFromHex in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIRefClear",
+  "signature": "OCIRefClear (env; ref) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "ref",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIRefClear in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIRefAssign",
+  "signature": "OCIRefAssign (env; err; source; target) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "source",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "target",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIRefAssign in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIRawSize",
+  "signature": "OCIRawSize (env; raw) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "raw",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIRawSize in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIRawResize",
+  "signature": "OCIRawResize (env; err; new_size; raw) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "new_size",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "raw",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIRawResize in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIRawPtr",
+  "signature": "OCIRawPtr (env; raw) → ptr",
+  "return": "ptr",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "raw",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": null,
+  "description": "Please refer to the command OCIRawPtr in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIRawAssignRaw",
+  "signature": "OCIRawAssignRaw (env; err; rhs; lhs) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "rhs",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "lhs",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIRawAssignRaw in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIRawAssignBytes",
+  "signature": "OCIRawAssignBytes (env; err; rhs; lhs) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "rhs",
+    "type": "Blob",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "lhs",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIRawAssignBytes in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIRawAllocSize",
+  "signature": "OCIRawAllocSize (env; err; raw; allocsize) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "raw",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": null,
+  "description": "Please refer to the command OCIRawAllocSize in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIIterPrev",
+  "signature": "OCIIterPrev (env; err; itr; elem; elemind; boc) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "itr",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "elem",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   },
+   {
+    "name": "elemind",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   },
+   {
+    "name": "boc",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIIterPrev in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIIterNext",
+  "signature": "OCIIterNext (env; err; itr; elem; elemind; eoc) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "itr",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "elem",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   },
+   {
+    "name": "elemind",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   },
+   {
+    "name": "eoc",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIIterNext in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIIterInit",
+  "signature": "OCIIterInit (env; err; coll; itr) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "coll",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "itr",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIIterInit in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIIterGetCurrent",
+  "signature": "OCIIterGetCurrent (env; err; itr; elem) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "itr",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "elem",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIIterGetCurrent in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIIterDelete",
+  "signature": "OCIIterDelete (env; err; itr) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "itr",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIIterDelete in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIIterCreate",
+  "signature": "OCIIterCreate (env; err; col; itr) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "col",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": null,
+  "description": "Please refer to the command OCIIterCreate in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIDateZoneToZone",
+  "signature": "OCIDateZoneToZone (err; date1; time1; zon1; zon2; date2; time2) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "date1",
+    "type": "Date",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "time1",
+    "type": "Time",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "zon1",
+    "type": "String",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "zon2",
+    "type": "String",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "date2",
+    "type": "Date",
+    "dir": "←",
+    "desc": ""
+   },
+   {
+    "name": "time2",
+    "type": "Time",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIDateZoneToZone in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIDateToText",
+  "signature": "OCIDateToText (err; date; time; fmt; lang_name; buf) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "date",
+    "type": "Date",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "time",
+    "type": "Time",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "fmt",
+    "type": "String",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "lang_name",
+    "type": "String",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "buf",
+    "type": "Date",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIDateToText in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIDateSysDate",
+  "signature": "OCIDateSysDate (err; sys_date; sys_time) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "sys_date",
+    "type": "Date",
+    "dir": "←",
+    "desc": ""
+   },
+   {
+    "name": "sys_time",
+    "type": "Time",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIDateSysDate in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIDateNextDay",
+  "signature": "OCIDateNextDay (err; date; day; next_day) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "date",
+    "type": "Date",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "day",
+    "type": "String",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "next_day",
+    "type": "Date",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIDateNextDay in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIDateLastDay",
+  "signature": "OCIDateLastDay (err; date; last_day) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "date",
+    "type": "Date",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "last_day",
+    "type": "String",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIDateLastDay in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIDateFromText",
+  "signature": "OCIDateFromText (err; date_str; fmt; lang_name; date; time) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "date_str",
+    "type": "String",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "fmt",
+    "type": "String",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "lang_name",
+    "type": "String",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "date",
+    "type": "Date",
+    "dir": "←",
+    "desc": ""
+   },
+   {
+    "name": "time",
+    "type": "Time",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIDateFromText in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIDateAddMonths",
+  "signature": "OCIDateAddMonths (err; date; num_months; result) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "date",
+    "type": "Date",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "num_months",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "result",
+    "type": "Date",
+    "dir": "↔",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIDateAddMonths in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIDateAddDays",
+  "signature": "OCIDateAddDays (err; date; num_days; result) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "date",
+    "type": "Date",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "num_days",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "result",
+    "type": "Date",
+    "dir": "↔",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIDateAddDays in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCICollTrim",
+  "signature": "OCICollTrim (env; err; trim_num; coll) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "trim_num",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "coll",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCICollTrim in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCICollSize",
+  "signature": "OCICollSize (env; err; coll; size) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "coll",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "size",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCICollSize in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCICollMax",
+  "signature": "OCICollMax (env; coll) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "coll",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCICollMax in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCICollGetElem",
+  "signature": "OCICollGetElem (env; err; coll; index; exists; elem; elemind) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "coll",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "index",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "exists",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   },
+   {
+    "name": "elem",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   },
+   {
+    "name": "elemind",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCICollGetElem in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCICollAssignElem",
+  "signature": "OCICollAssignElem (env; err; index; elem; elemind; coll) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "index",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "elem",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "elemind",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "coll",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCICollAssignElem in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCICollAssign",
+  "signature": "OCICollAssign (env; err; rhs; lhs) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "rhs",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "lhs",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCICollAssign in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCICollAppend",
+  "signature": "OCICollAppend (env; err; elem; elemind; coll) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "elem",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "elemind",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "coll",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCICollAppend in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCITableSize",
+  "signature": "OCITableSize (env; err; tbl; size) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "tbl",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "size",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCITableSize in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCICacheUnpin",
+  "signature": "OCICacheUnpin (env; err; svc) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "svc",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCICacheUnpin in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCICacheUnmark",
+  "signature": "OCICacheUnmark (env; err; svc) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "svc",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCICacheUnmark in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCICacheRefresh",
+  "signature": "OCICacheRefresh (env; err; svc; option) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "svc",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "option",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCICacheRefresh in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCICacheFree",
+  "signature": "OCICacheFree (env; err; svc) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "svc",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCICacheFree in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCICacheFlush",
+  "signature": "OCICacheFlush (env; err; svc; ref) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "svc",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "ref",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCICacheFlush in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIStmtPrepare",
+  "signature": "OCIStmtPrepare (stmtp; errhp; stmt; mode) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "stmtp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "stmt",
+    "type": "Text",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "mode",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIStmtPrepare in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIStmtGetBindInfo",
+  "signature": "OCIStmtGetBindInfo (stmtp; errhp; stmt; mode) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "stmtp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "stmt",
+    "type": "Text",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "mode",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIStmtGetBindInfo in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIStmtFetch",
+  "signature": "OCIStmtFetch (stmtp; errhp; nrows) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "stmtp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "nrows",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIStmtFetch in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIStmtExecute",
+  "signature": "OCIStmtExecute (svchp; stmtp; errhp; iters; rowoff; snap_in; snap_out; mode) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "stmtp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "iters",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "rowoff",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "snap_in",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "snap_out",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   },
+   {
+    "name": "mode",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIStmtExecute in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIServerVersion",
+  "signature": "OCIServerVersion (hndlp; errhp; bufp) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "hndlp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "bufp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIServerVersion in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIHandleFree",
+  "signature": "OCIHandleFree (hndlp) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "hndlp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIHandleFree in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIHandleAlloc",
+  "signature": "OCIHandleAlloc (parenth; hndlpp; type) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "parenth",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "hndlpp",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   },
+   {
+    "name": "type",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIHandleAlloc in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIErrorGet",
+  "signature": "OCIErrorGet (hndlp; recordno; errcodep; bufp) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "hndlp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "recordno",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errcodep",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   },
+   {
+    "name": "bufp",
+    "type": "String",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIErrorGet in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIEnvCreate",
+  "signature": "OCIEnvCreate (envhpp; mode) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "envhpp",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   },
+   {
+    "name": "mode",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIEnvCreate in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCITerminate",
+  "signature": "OCITerminate () → status",
+  "return": "status",
+  "params": [],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCITerminate in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIDescribeAnyVal",
+  "signature": "OCIDescribeAnyVal (svchp; errhp; objptr; objptr_typ; info_level; objtyp; dschp) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "objptr",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "objptr_typ",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "info_level",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "objtyp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "dschp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIDescribeAny in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIDescribeAnyText",
+  "signature": "OCIDescribeAnyText (svchp; errhp; objname; objptr_typ; info_level; objtyp; dschp) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "objname",
+    "type": "String",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "objptr_typ",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "info_level",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "objtyp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "dschp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIDescribeAnyText in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIDescriptorFree",
+  "signature": "OCIDescriptorFree (descp) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "descp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIDescriptorFree in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIDescriptorAlloc",
+  "signature": "OCIDescriptorAlloc (parenth; descpp; type) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "parenth",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "descpp",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   },
+   {
+    "name": "type",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIDescriptorAlloc in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIDefineByPos",
+  "signature": "OCIDefineByPos (stmtp; defnnpp; errhp; position; valuep; dty; indp; rlenp; rcodep; mode) →",
+  "return": null,
+  "params": [
+   {
+    "name": "stmtp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "defnnpp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "position",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "valuep",
+    "type": "Pointer",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "dty",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "indp",
+    "type": "Pointer",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "rlenp",
+    "type": "Pointer",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "rcodep",
+    "type": "Pointer",
+    "dir": "←",
+    "desc": ""
+   },
+   {
+    "name": "mode",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIDefineByPos in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIBindByPos",
+  "signature": "OCIBindByPos (stmtp; bindpp; errhp; position; valuep; dty; indp; rlenp; rcodep; maxarr_len;",
+  "return": null,
+  "params": [
+   {
+    "name": "stmtp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "bindpp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "position",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "valuep",
+    "type": "Pointer",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "dty",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "indp",
+    "type": "Pointer",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "alenp",
+    "type": "Pointer",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "rcodep",
+    "type": "Pointer",
+    "dir": "←",
+    "desc": ""
+   },
+   {
+    "name": "maxarr_len",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "mode",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIBindByPos in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIBindByName",
+  "signature": "OCIBindByName (stmtp; bindpp; errhp; placeholder; valuep; dty; indp; alenp; rcodep;",
+  "return": null,
+  "params": [
+   {
+    "name": "stmtp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "bindpp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "placeholder",
+    "type": "String",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "valuep",
+    "type": "Pointer",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "dty",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "indp",
+    "type": "Pointer",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "alenp",
+    "type": "Pointer",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "rcodep",
+    "type": "Pointer",
+    "dir": "←",
+    "desc": ""
+   },
+   {
+    "name": "maxarr_len",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "mode",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIBindByName in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIAttrSetVal",
+  "signature": "OCIAttrSetVal (trgthndlp; attributep; attrtype; errhp) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "trgthndlp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "attributep",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "attrtype",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIAttrSet in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIAttrSetText",
+  "signature": "OCIAttrSetText (trgthndlp; attributep; attrtype; errhp) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "trgthndlp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "attributep",
+    "type": "String",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "attrtype",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIAttrSet in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIAttrGetVal",
+  "signature": "OCIAttrGetVal (trgthndlp; attributep; attrtype; errhp) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "trgthndlp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "attributep",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   },
+   {
+    "name": "attrtype",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIAttrGet in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIAttrGetText",
+  "signature": "OCIAttrGetText (trgthndlp; attributep; attrtype; errhp) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "trgthndlp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "attributep",
+    "type": "String",
+    "dir": "←",
+    "desc": ""
+   },
+   {
+    "name": "attrtype",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIAttrGet in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCITransStart",
+  "signature": "OCITransStart (svchp; errhp; timeout; flags) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "timeout",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "flags",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCITransStart in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCITransRollback",
+  "signature": "OCITransRollback (svchp; errhp; flags) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "flags",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCITransRollback in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCITransPrepare",
+  "signature": "OCITransPrepare (svchp; errhp; flags) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "flags",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCITransPrepare in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCITransForget",
+  "signature": "OCITransForget (svchp; errhp; flags) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "flags",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCITransForget in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCITransDetach",
+  "signature": "OCITransDetach (svchp; errhp; flags) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "flags",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCITransDetach in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCITransCommit",
+  "signature": "OCITransCommit (svchp; errhp; flags) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "flags",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCITransCommit in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCILobWriteAppend",
+  "signature": "OCILobWriteAppend (envhp; errhp; locp; bufp) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "locp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "bufp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCILobWriteAppend in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCILobIsTemporary",
+  "signature": "OCILobIsTemporary (envhp; errhp; locp; is_tempoary) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "envhp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "locp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "is_tempoary",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCILobIsTemporary in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCILobGetChunkSize",
+  "signature": "OCILobGetChunkSize (svchp; errhp; locp; chunk_size) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "locp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "chunk_size",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCILobGetChunkSize in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCILobFreeTemporary",
+  "signature": "OCILobFreeTemporary (svchp; errhp; locp) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "locp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCILobFreeTemporary in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCILobCreateTemporary",
+  "signature": "OCILobCreateTemporary (svchp; errhp; locp; csid; csfrm; lobtype; cache; duration) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "locp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "csid",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "csfrm",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "lobtype",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "cache",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "duration",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCILobCreateTemporary in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCILobCharSetId",
+  "signature": "OCILobCharSetId (envhp; errhp; locp; csfrm) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "envhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "locp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "csid",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCILobCharSetId in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIDurationEnd",
+  "signature": "OCIDurationEnd (envhp; errhp; duration; svc) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "duration",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "svc",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIDurationEnd in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIDurationBegin",
+  "signature": "OCIDurationBegin (envhp; errhp; svc; parent; duration) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "env",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "svc",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "parent",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "duration",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCIDurationBegin in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCILobWrite",
+  "signature": "OCILobWrite (svchp; errhp; locp; offset; bufp) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "locp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "offset",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": null,
+  "description": "Please refer to the command OCILobWrite in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCILobTrim",
+  "signature": "OCILobTrim (svchp; errhp; locp; newlen) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "locp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "newlen",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCILobTrim in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCILobRead",
+  "signature": "OCILobRead (svchp; errhp; locp; offset; bufp) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "locp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "offset",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": null,
+  "description": "Please refer to the command OCILobRead in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCILobLocatorIsInit",
+  "signature": "OCILobLocatorIsInit (envhp; errhp; locp; is_initialized) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "envhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "locp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "is_initialized",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCILobLocatorIsInit in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCILobLoadFromFile",
+  "signature": "OCILobLoadFromFile (svchp; errhp; dst_locp; src_locp; amount; dst_offset; src_offset) →",
+  "return": null,
+  "params": [
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "dst_locp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "src_locp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "amount",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "dst_offset",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "src_offset",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCILobLoadFromFile in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCILobIsEqual",
+  "signature": "OCILobIsEqual (envhp; x; y; is_equal) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "envhp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "x",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "y",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "is_equal",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCILobIsEqual in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCILobGetLength",
+  "signature": "OCILobGetLength (svchp; errhp; locp; lenp) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "locp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "lenp",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCILobGetLength in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCILobFlushBuffer",
+  "signature": "OCILobFlushBuffer (svchp; errhp; locp; flag) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "locp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "flag",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCILobFlushBuffer in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCILobFileExists",
+  "signature": "OCILobFileExists (svchp; errhp; filep; flag) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "filep",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "flag",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCILobFileExists in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCILobFileClose",
+  "signature": "OCILobFileClose (svchp; errhp; filep) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "filep",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCILobFileClose in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCILobFileCloseAll",
+  "signature": "OCILobFileCloseAll (svchp; errhp) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCILobFileCloseAll in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCILobErase",
+  "signature": "OCILobErase (svchp; errhp; locp; amount; offset) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "locp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "amount",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "offset",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCILobErase in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCILobEnableBuffering",
+  "signature": "OCILobEnableBuffering (svchp; errhp; locp) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "locp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCILobEnableBuffering in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCILobDisableBuffering",
+  "signature": "OCILobDisableBuffering (svchp; errhp; locp) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "locp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCILobDisableBuffering in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCILobCopy",
+  "signature": "OCILobCopy (svchp; errhp; dst_locp; src_locp; amount; dst_offset; src_offset) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "dst_locp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "src_locp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "amount",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "dst_offset",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "src_offset",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCILobCopy in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCILobCharSetForm",
+  "signature": "OCILobCharSetForm (envhp; errhp; locp; csfrm) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "envhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "locp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "csfrm",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCILobCharSetForm in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCILobAssign",
+  "signature": "OCILobAssign (envhp; errhp; src_locp; dst_locp) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "envhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "src_locp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "dst_locp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCILobAssign in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCILobAppend",
+  "signature": "OCILobAppend (envhp; errhp; dst_locp; src_locp) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "dst_locp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "src_locp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCILobAppend in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCILobFileSetName",
+  "signature": "OCILobFileSetName (envhp; errhp; filepp; dir_alias; filename) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "envhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "filepp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "dir_alias",
+    "type": "String",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "filename",
+    "type": "String",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCILobFileSetName in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCILobFileOpen",
+  "signature": "OCILobFileOpen (svchp; errhp; filep; mode) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "filep",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "mode",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCILobFileOpen in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCILobFileIsOpen",
+  "signature": "OCILobFileIsOpen (svchp; errhp; filep; flag) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "filep",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "flag",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCILobFileIsOpen in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCILobFileGetName",
+  "signature": "OCILobFileGetName (envhp; errhp; filepp; dir_alias; filename) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "envhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "filepp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "dir_alias",
+    "type": "String",
+    "dir": "←",
+    "desc": ""
+   },
+   {
+    "name": "filename",
+    "type": "String",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCILobFileGetName in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCINumberTrunc",
+  "signature": "OCINumberTrunc (err; number; decplace; result) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "number",
+    "type": "Real",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "decplace",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "result",
+    "type": "Real",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCINumberTrunc in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCINumberToText",
+  "signature": "OCINumberToText (err; number; fmt; nls_params; buf) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "number",
+    "type": "Real",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "fmt",
+    "type": "String",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "nls_params",
+    "type": "String",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "buf",
+    "type": "String",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCINumberToText in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCINumberTan",
+  "signature": "OCINumberTan (err; number; result) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "number",
+    "type": "Real",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "result",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCINumberTan in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCINumberSub",
+  "signature": "OCINumberSub (err; number1; number2) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "number1",
+    "type": "Real",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "number2",
+    "type": "Real",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCINumberSub in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCINumberSqrt",
+  "signature": "OCINumberSqrt (err; number; result) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "number",
+    "type": "Real",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "result",
+    "type": "Real",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCINumberSqrt in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCINumberSin",
+  "signature": "OCINumberSin (err; number; result) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "number",
+    "type": "Real",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "result",
+    "type": "Real",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCINumberSin in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCINumberRound",
+  "signature": "OCINumberRound (err; number; decplace; result) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "number",
+    "type": "Real",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "decplace",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "result",
+    "type": "Real",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCINumberRound in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCINumberPower",
+  "signature": "OCINumberPower (err; base; exp; result) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "base",
+    "type": "Real",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "exp",
+    "type": "Real",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "result",
+    "type": "Real",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCINumberPower in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCINumberMul",
+  "signature": "OCINumberMul (err; number1; number2; result) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "number1",
+    "type": "Real",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "number2",
+    "type": "Real",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "result",
+    "type": "Real",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCINumberMul in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCINumberLog",
+  "signature": "OCINumberLog (err; base; number; result) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "base",
+    "type": "Real",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "number",
+    "type": "Real",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "result",
+    "type": "Real",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCINumberLog in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCINumberLn",
+  "signature": "OCINumberLn (err; number; result) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "number",
+    "type": "Real",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "result",
+    "type": "Real",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCINumberLn in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCINumberIntPower",
+  "signature": "OCINumberIntPower (err; base; exp; result) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "base",
+    "type": "Real",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "exp",
+    "type": "Real",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "result",
+    "type": "Real",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCINumberIntPower in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCINumberHypTan",
+  "signature": "OCINumberHypTan (err; number; result) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "number",
+    "type": "Real",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "result",
+    "type": "Real",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCINumberHypTan in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCINumberHypSin",
+  "signature": "OCINumberHypSin (err; number; result) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "number",
+    "type": "Real",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "result",
+    "type": "Real",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCINumberHypSin in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCINumberHypCos",
+  "signature": "OCINumberHypCos (err; number; result) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "number",
+    "type": "Real",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "result",
+    "type": "Real",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCINumberHypCos in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCINumberFromText",
+  "signature": "OCINumberFromText (err; str; fmt; nls_params; number) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "str",
+    "type": "String",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "fmt",
+    "type": "String",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "nls_params",
+    "type": "String",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "number",
+    "type": "Real",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCINumberFromText in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCINumberExp",
+  "signature": "OCINumberExp (err; number; result) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "number",
+    "type": "Real",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "result",
+    "type": "Real",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCINumberExp in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCINumberDiv",
+  "signature": "OCINumberDiv (err; number1; number2; result) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "number1",
+    "type": "Real",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "number2",
+    "type": "Real",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "result",
+    "type": "Real",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCINumberDiv in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCINumberCos",
+  "signature": "OCINumberCos (err; number; result) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "number",
+    "type": "Real",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "result",
+    "type": "Real",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCINumberCos in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCINumberArcTan2",
+  "signature": "OCINumberArcTan2 (err; number1; number2; result) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "number1",
+    "type": "Real",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "number2",
+    "type": "Real",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "result",
+    "type": "Real",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCINumberArcTan2 in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCINumberArcTan",
+  "signature": "OCINumberArcTan (err; number; result) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "number",
+    "type": "Real",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "result",
+    "type": "Real",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCINumberArcTan in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCINumberArcSin",
+  "signature": "OCINumberArcSin (err; number; result) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "number",
+    "type": "Real",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "result",
+    "type": "Real",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCINumberArcSin in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCINumberArcCos",
+  "signature": "OCINumberArcCos (err; number; result) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "number",
+    "type": "Real",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "result",
+    "type": "Real",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCINumberArcCos in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCINumberAdd",
+  "signature": "OCINumberAdd (err; number1; number2; result) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "err",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "number1",
+    "type": "Real",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "number2",
+    "type": "Real",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "result",
+    "type": "Real",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": ""
+  },
+  "description": "Please refer to the command OCINumberAdd in the documentation provided by Oracle Corp."
+ },
+ {
+  "name": "OCIOnErrCall",
+  "signature": "OCIOnErrCall (methodName; $1; $2)",
+  "return": null,
+  "params": [
+   {
+    "name": "methodName",
+    "type": "String",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "$1",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "$2",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": null,
+  "description": "The command OCIOnErrCall installs an error handling method that will be executed every time an error occurs. This allows you to manage possible execution errors and override default error handling."
+ },
+ {
+  "name": "OCIGetTnsnamesPath",
+  "signature": "OCIGetTnsnamesPath → String",
+  "return": "String",
+  "params": [],
+  "result": null,
+  "description": "The command OCIGetTnsnamesPath returns the full path of the Oracle home folder. This function is especially useful if you need to access certain files from the Oracle home folder."
+ },
+ {
+  "name": "OCIGetEnv",
+  "signature": "OCIGetEnv   OCIGetEnv (envVar;value) → Longint",
+  "return": "Longint",
+  "params": [
+   {
+    "name": "envVar",
+    "type": "String",
+    "dir": "→",
+    "desc": "Name of variable to get"
+   },
+   {
+    "name": "value",
+    "type": "String",
+    "dir": "←",
+    "desc": "Value associated with variable"
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": "Error code"
+  },
+  "description": ""
+ },
+ {
+  "name": "OCISetEnv",
+  "signature": "OCISetEnv                  OCISetEnv (envVar;value) → Longint",
+  "return": "Longint",
+  "params": [
+   {
+    "name": "envVar",
+    "type": "String",
+    "dir": "→",
+    "desc": "Name of variable to set"
+   },
+   {
+    "name": "value",
+    "type": "String",
+    "dir": "→",
+    "desc": "Value to associate with variable"
+   },
+   {
+    "name": "stmtp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": "Statement handle"
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": "Error handle"
+   },
+   {
+    "name": "startlock",
+    "type": "Longint",
+    "dir": "→",
+    "desc": "Position of bind variable at which to"
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": "Error code"
+  },
+  "description": ""
+ },
+ {
+  "name": "OCIBindDateByPos",
+  "signature": "OCIBindDateByPos (stmtp; errhp; bindp_out; position; date_ptr; time_ptr; dty; ind_ptr; rlen_ptr; rcode_ptr; maxarr_len; mode) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "stmtp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "bindp_out",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   },
+   {
+    "name": "position",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "date_ptr",
+    "type": "Pointer",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "time_ptr",
+    "type": "Pointer",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "dty",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "ind_ptr",
+    "type": "Pointer",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "rlen_ptr",
+    "type": "Pointer",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "rcode_ptr",
+    "type": "Pointer",
+    "dir": "←",
+    "desc": ""
+   },
+   {
+    "name": "maxarr_len",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "mode",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": "Error code"
+  },
+  "description": "Binds an Oracle DATE column by position. The 4D date and time are passed as separate pointer parameters and combined into an OCIDate buffer (SQLT_ODT). Added by the clone; not in the 2004 guide."
+ },
+ {
+  "name": "OCIBindDateByName",
+  "signature": "OCIBindDateByName (stmtp; errhp; bindp_out; placeholder; date_ptr; time_ptr; dty; ind_ptr; rlen_ptr; rcode_ptr; maxarr_len; curelep) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "stmtp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "bindp_out",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   },
+   {
+    "name": "placeholder",
+    "type": "Text",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "date_ptr",
+    "type": "Pointer",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "time_ptr",
+    "type": "Pointer",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "dty",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "ind_ptr",
+    "type": "Pointer",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "rlen_ptr",
+    "type": "Pointer",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "rcode_ptr",
+    "type": "Pointer",
+    "dir": "←",
+    "desc": ""
+   },
+   {
+    "name": "maxarr_len",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "curelep",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": "Error code"
+  },
+  "description": "Binds an Oracle DATE column by placeholder name. Like OCIBindDateByPos but addressed by name. Added by the clone; not in the 2004 guide."
+ },
+ {
+  "name": "OCIDefineDateByPos",
+  "signature": "OCIDefineDateByPos (stmtp; defnpp; errhp; position; date_ptr; time_ptr; dty; ind_ptr; rlen_ptr; rcode_ptr; mode) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "stmtp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "defnpp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "position",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "date_ptr",
+    "type": "Pointer",
+    "dir": "←",
+    "desc": ""
+   },
+   {
+    "name": "time_ptr",
+    "type": "Pointer",
+    "dir": "←",
+    "desc": ""
+   },
+   {
+    "name": "dty",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "ind_ptr",
+    "type": "Pointer",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "rlen_ptr",
+    "type": "Pointer",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "rcode_ptr",
+    "type": "Pointer",
+    "dir": "←",
+    "desc": ""
+   },
+   {
+    "name": "mode",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": "Error code"
+  },
+  "description": "Defines an Oracle DATE result column by position; the OCIDate is split back into separate 4D date and time pointer outputs on fetch. Added by the clone; not in the 2004 guide."
+ },
+ {
+  "name": "OCITypeByName",
+  "signature": "OCITypeByName (envhp; errhp; svchp; schema; type_name; tdo_out) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "envhp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "schema",
+    "type": "Text",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "type_name",
+    "type": "Text",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "tdo_out",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": "Error code"
+  },
+  "description": "Resolves an Oracle object/collection type name to a TDO handle (pinned for the session). Requires an environment created with OCI_OBJECT mode. Added by the clone; not in the 2004 guide."
+ },
+ {
+  "name": "OCIObjectNew",
+  "signature": "OCIObjectNew (envhp; errhp; svchp; typecode; tdo; instance_out) → status",
+  "return": "status",
+  "params": [
+   {
+    "name": "envhp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "errhp",
+    "type": "Longint",
+    "dir": "↔",
+    "desc": ""
+   },
+   {
+    "name": "svchp",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "typecode",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "tdo",
+    "type": "Longint",
+    "dir": "→",
+    "desc": ""
+   },
+   {
+    "name": "instance_out",
+    "type": "Longint",
+    "dir": "←",
+    "desc": ""
+   }
+  ],
+  "result": {
+   "type": "Longint",
+   "dir": "←",
+   "desc": "Error code"
+  },
+  "description": "Creates a new Oracle object or collection instance for the session. Collection typecodes yield handles usable by the OCIColl*/OCIIter*/OCITable* commands. Added by the clone; not in the 2004 guide."
+ }
+]

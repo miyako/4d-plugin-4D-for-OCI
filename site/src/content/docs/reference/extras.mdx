@@ -1,0 +1,61 @@
+---
+title: "Command reference: Environment extras"
+description: "termination, error callback and TNS/env helpers — signatures, parameters and behavior of the OCI* commands in this group."
+sidebar:
+  order: 4
+editUrl: false
+---
+
+The 5 commands of the *Environment extras* group, in manifest order. Parameter descriptions come from the 2004 reference guide and its addendum; signatures reflect this implementation. Commands are thin wrappers over the Oracle Call Interface — see [the user guide](../../guide/) for the handle model and typical flows.
+
+### `OCITerminate`
+
+`OCITerminate() : Longint`
+
+Please refer to the command OCITerminate in the documentation provided by Oracle Corp.
+
+### `OCIOnErrCall`
+
+`OCIOnErrCall(methodName: Text)`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `methodName` | Text | → 4D method invoked on OCI errors ($1 = code, $2 = handle); "" restores default handling |
+
+> The clone takes only the method name — $1/$2 are implicit.
+
+### `OCIGetTnsnamesPath`
+
+`OCIGetTnsnamesPath() : Text`
+
+The command OCIGetTnsnamesPath returns the full path of the Oracle home folder. This function is especially useful if you need to access certain files from the Oracle home folder.
+
+### `OCISetEnv`
+
+`OCISetEnv(envVar: Text; value: Text) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `envVar` | Text | →  |
+| `value` | Text | →  |
+
+> The clone takes (name; value); the addendum's longer form was simplified.
+
+### `OCIGetEnv`
+
+`OCIGetEnv(envVar: Text; value: Pointer←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `envVar` | Text | → Name of variable to get |
+| `value` | Pointer | ← Value associated with variable |
+
+**Returns:** Error code
+
+## Environment helpers
+
+`OCIGetEnv`/`OCISetEnv` read and write the `ORACLE_HOME`, `ORA_NLS33` and
+`TNS_ADMIN` variables the plugin uses to locate the Instant Client; see the
+2004 addendum for the platform defaults. `OCIGetTnsnamesPath` returns the
+resolved TNS names directory. `OCITerminate` shuts the environment down and
+`OCIOnErrCall("")` restores default error handling.

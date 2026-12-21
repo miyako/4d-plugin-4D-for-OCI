@@ -1,0 +1,100 @@
+---
+title: "Command reference: References"
+description: "OCIRef assign, hex conversion and comparison — signatures, parameters and behavior of the OCI* commands in this group."
+sidebar:
+  order: 9
+editUrl: false
+---
+
+The 7 commands of the *References* group, in manifest order. Parameter descriptions come from the 2004 reference guide and its addendum; signatures reflect this implementation. Commands are thin wrappers over the Oracle Call Interface — see [the user guide](../../guide/) for the handle model and typical flows.
+
+### `OCIRefAssign`
+
+`OCIRefAssign(env: Longint↔; err: Longint↔; source: Longint; target: Longint↔) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `err` | Longint | ↔  |
+| `source` | Longint | →  |
+| `target` | Longint | ↔  |
+
+Please refer to the command OCIRefAssign in the documentation provided by Oracle Corp.
+
+### `OCIRefClear`
+
+`OCIRefClear(env: Longint↔; ref: Longint↔) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `ref` | Longint | ↔  |
+
+Please refer to the command OCIRefClear in the documentation provided by Oracle Corp.
+
+### `OCIRefFromHex`
+
+`OCIRefFromHex(env: Longint↔; err: Longint↔; svc: Longint; hex: Text; ref: Longint↔) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `err` | Longint | ↔  |
+| `svc` | Longint | →  |
+| `hex` | Text | →  |
+| `ref` | Longint | ↔  |
+
+Please refer to the command OCIRefFromHex in the documentation provided by Oracle Corp.
+
+### `OCIRefToHex`
+
+`OCIRefToHex(env: Longint↔; err: Longint↔; ref: Longint; hex: Pointer←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `err` | Longint | ↔  |
+| `ref` | Longint | →  |
+| `hex` | Pointer | ←  |
+
+Please refer to the command OCIRefToHex in the documentation provided by Oracle Corp.
+
+### `OCIRefHexSize`
+
+`OCIRefHexSize(env: Longint↔; ref: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `ref` | Longint | →  |
+
+Please refer to the command OCIRefHexSize in the documentation provided by Oracle Corp.
+
+### `OCIRefIsEqual`
+
+`OCIRefIsEqual(env: Longint↔; x: Longint; y: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `x` | Longint | →  |
+| `y` | Longint | →  |
+
+Please refer to the command OCIRefIsEqual in the documentation provided by Oracle Corp.
+
+### `OCIRefIsNull`
+
+`OCIRefIsNull(env: Longint↔; ref: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `ref` | Longint | →  |
+
+Please refer to the command OCIRefIsNull in the documentation provided by Oracle Corp.
+
+## References (REF)
+
+`OCIRef*` commands manipulate Oracle `REF` values — assign, clear, compare,
+and convert to/from hex. `OCIRefFromHex`/`OCIRefToHex`/`OCIRefHexSize` are
+useful for storing references as text.

@@ -1,0 +1,112 @@
+---
+title: "Command reference: Nested tables"
+description: "OCITable first/last/next/prev navigation — signatures, parameters and behavior of the OCI* commands in this group."
+sidebar:
+  order: 13
+editUrl: false
+---
+
+The 7 commands of the *Nested tables* group, in manifest order. Parameter descriptions come from the 2004 reference guide and its addendum; signatures reflect this implementation. Commands are thin wrappers over the Oracle Call Interface — see [the user guide](../../guide/) for the handle model and typical flows.
+
+### `OCITableDelete`
+
+`OCITableDelete(env: Longint↔; err: Longint↔; index: Longint; tbl: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `err` | Longint | ↔  |
+| `index` | Longint | →  |
+| `tbl` | Longint | →  |
+
+Please refer to the command OCITableDelete in the documentation provided by Oracle Corp.
+
+### `OCITableExists`
+
+`OCITableExists(env: Longint↔; err: Longint↔; tbl: Longint; index: Longint; exists: Longint←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `err` | Longint | ↔  |
+| `tbl` | Longint | →  |
+| `index` | Longint | →  |
+| `exists` | Longint | ←  |
+
+Please refer to the command OCITableExists in the documentation provided by Oracle Corp.
+
+### `OCITableFirst`
+
+`OCITableFirst(env: Longint↔; err: Longint↔; tbl: Longint; index: Longint←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `err` | Longint | ↔  |
+| `tbl` | Longint | →  |
+| `index` | Longint | ←  |
+
+Please refer to the command OCITableFirst in the documentation provided by Oracle Corp.
+
+### `OCITableLast`
+
+`OCITableLast(env: Longint↔; err: Longint↔; tbl: Longint; indx: Longint←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `err` | Longint | ↔  |
+| `tbl` | Longint | →  |
+| `indx` | Longint | ←  |
+
+Please refer to the command OCITableLast in the documentation provided by Oracle Corp.
+
+### `OCITableNext`
+
+`OCITableNext(env: Longint↔; err: Longint↔; index: Longint; tbl: Longint; next_index: Longint←; exists: Longint←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `err` | Longint | ↔  |
+| `index` | Longint | →  |
+| `tbl` | Longint | →  |
+| `next_index` | Longint | ←  |
+| `exists` | Longint | ←  |
+
+Please refer to the command OCITableNext in the documentation provided by Oracle Corp.
+
+### `OCITablePrev`
+
+`OCITablePrev(env: Longint↔; err: Longint↔; index: Longint; tbl: Longint; prev_index: Longint←; exists: Longint←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `err` | Longint | ↔  |
+| `index` | Longint | →  |
+| `tbl` | Longint | →  |
+| `prev_index` | Longint | ←  |
+| `exists` | Longint | ←  |
+
+Please refer to the command OCITablePrev in the documentation provided by Oracle Corp.
+
+### `OCITableSize`
+
+`OCITableSize(env: Longint↔; err: Longint↔; tbl: Longint; size: Longint←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `err` | Longint | ↔  |
+| `tbl` | Longint | →  |
+| `size` | Longint | ←  |
+
+Please refer to the command OCITableSize in the documentation provided by Oracle Corp.
+
+## Nested-table access
+
+`OCITable*` commands index into a nested table directly without an
+iterator: `OCITableFirst`/`OCITableLast`/`OCITableNext`/`OCITablePrev`
+return element handles, `OCITableExists`/`OCITableDelete`/`OCITableSize`
+manage membership.

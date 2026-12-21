@@ -1,0 +1,31 @@
+---
+title: Command reference
+description: "All 147 OCI* commands — signatures, parameters and behavior, grouped by theme."
+---
+
+Every command of the plug-in, grouped as in `manifest.json`. Parameter
+names, directions and descriptions come from the 2004 *4D for OCI*
+reference guide and its addendum; signatures reflect this implementation.
+Commands the clone added later (the date bind/define variants,
+`OCITypeByName`, `OCIObjectNew`) are documented from the source — each
+entry notes when it diverges from the 2004 guide.
+
+## Groups
+
+- [Connection](./connection/) — 14 commands: environment, handles, logon, sessions
+- [Statements and attributes](./datatype/) — 17 commands: prepare, bind, define, fetch, describe
+- [Transactions](./transaction/) — 6 commands
+- [Extras](./extras/) — 5 commands: terminate, error hook, env helpers
+- [Type cache](./types/) — 5 commands
+- [NUMBER math](./math/) — 24 commands on 4D Reals
+- [Large objects](./lob/) — 30 commands: locators, files, temporary LOBs
+- [Dates](./date/) — 11 commands: OCIDate conversion/arithmetic and date bind/define
+- [References](./ref/) — 7 commands
+- [RAW](./raw/) — 6 commands
+- [Collections](./collection/) — 7 commands
+- [Iterators](./iterator/) — 6 commands
+- [Nested tables](./table/) — 7 commands
+- [Objects](./object/) — 2 commands
+
+New to OCI? Start with the [user guide](../guide/) for the handle model
+and typical flows.

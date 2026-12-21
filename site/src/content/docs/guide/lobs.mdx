@@ -1,0 +1,60 @@
+---
+title: LOBs and objects
+description: "LOB locators and the file API, temporary LOBs, OCINumber math, dates, REF, RAW and object collections."
+---
+
+## Large objects
+
+LOB columns come back as **locator handles**. Read and write them as 4D
+Blobs at a byte offset:
+
+```4d
+$status:=OCILobRead($svchp; $errhp; $locp; 0; $blob)   <span class="c">// whole LOB into $blob</span>
+$status:=OCILobWrite($svchp; $errhp; $locp; 0; $blob)
+$status:=OCILobWriteAppend($svchp; $errhp; $locp; $blob)
+```
+
+`OCILobGetLength`, `OCILobTrim`, `OCILobErase`, `OCILobCopy`, `OCILobAssign`,
+`OCILobAppend` and `OCILobIsEqual` round out the data API.
+`OCILobCreateTemporary`/`OCILobFreeTemporary` manage session-temporary
+LOBs; `OCILobEnableBuffering`/`DisableBuffering`/`FlushBuffer` control
+client-side buffering; `OCILobGetChunkSize` reports the optimal I/O size.
+
+For very large LOBs use the file API: `OCILobFileSetName` +
+`OCILobFileOpen`, `OCILobLoadFromFile`, then `OCILobFileClose` /
+`OCILobFileCloseAll`. `OCILobFileExists`, `OCILobFileGetName` and
+`OCILobFileIsOpen` inspect state.
+
+## Numbers, dates, refs, raw
+
+- **OCINumber**: Oracle `NUMBER` has no 4D type, so the math commands work
+  on `Real`s — `OCINumberAdd(errhp; a; b; result)` converts internally.
+  `OCINumberFromText`/`OCINumberToText` handle text with a format string.
+- **Dates**: Oracle `DATE` = date + time; 4D splits them. `OCIDate*`
+  commands convert (`OCIDateFromText`/`ToText`, `OCIDateSysDate`,
+  `OCIDateLastDay`, `OCIDateNextDay`, `OCIDateZoneToZone`) and do
+  arithmetic (`OCIDateAddDays`, `OCIDateAddMonths`). Bind/define via
+  `OCIBindDateByPos`/`OCIBindDateByName`/`OCIDefineDateByPos`, which take
+  separate Date and Time parameters.
+- **REF**: `OCIRefAssign`, `OCIRefClear`, `OCIRefFromHex`/`ToHex`/
+  `HexSize`, `OCIRefIsEqual`, `OCIRefIsNull`.
+- **RAW**: `OCIRawAllocSize`, `OCIRawAssignBytes` (Blob in),
+  `OCIRawAssignRaw`, `OCIRawResize`, `OCIRawSize`, and `OCIRawPtr` —
+  which returns the bytes as a **Blob** function result.
+
+## Object collections
+
+With an `OCI_OBJECT`-mode environment you can work with Oracle object and
+collection types:
+
+```4d
+$status:=OCITypeByName($envhp; $errhp; $svchp; "SCOTT"; "NUMARRAY_V", $tdo)
+$status:=OCIObjectNew($envhp; $errhp; $svchp; OCI_TYPECODE_VARRAY, $tdo, $coll)
+$status:=OCICollAppend($envhp; $errhp; $coll; $elem; $elemind)
+```
+
+`OCIColl*` appends/assigns/reads/trims elements, `OCIIter*` walks a
+collection or nested table with an iterator, and `OCITable*` indexes a
+nested table directly. `OCICache*` manages the session's object cache.
+The repository's `docs/oci-collections.md` documents the object-model
+commands in detail (also synced under **Docs**).

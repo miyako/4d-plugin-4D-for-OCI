@@ -1,0 +1,319 @@
+---
+title: "Command reference: NUMBER math"
+description: "OCINumber arithmetic, logarithms and conversions — signatures, parameters and behavior of the OCI* commands in this group."
+sidebar:
+  order: 6
+editUrl: false
+---
+
+The 24 commands of the *NUMBER math* group, in manifest order. Parameter descriptions come from the 2004 reference guide and its addendum; signatures reflect this implementation. Commands are thin wrappers over the Oracle Call Interface — see [the user guide](../../guide/) for the handle model and typical flows.
+
+### `OCINumberAdd`
+
+`OCINumberAdd(err: Longint↔; number1: Real; number2: Real; result: Real←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `err` | Longint | ↔  |
+| `number1` | Real | →  |
+| `number2` | Real | →  |
+| `result` | Real | ←  |
+
+Please refer to the command OCINumberAdd in the documentation provided by Oracle Corp.
+
+### `OCINumberSub`
+
+`OCINumberSub(errhp: Longint↔; number1: Real; number2: Real; result: Real←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `errhp` | Longint | ↔  |
+| `number1` | Real | →  |
+| `number2` | Real | →  |
+| `result` | Real | ←  |
+
+> The clone's OCINumber* commands work on 4D Reals, not OCI NUMBER handles.
+
+### `OCINumberMul`
+
+`OCINumberMul(err: Longint↔; number1: Real; number2: Real; result: Real←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `err` | Longint | ↔  |
+| `number1` | Real | →  |
+| `number2` | Real | →  |
+| `result` | Real | ←  |
+
+Please refer to the command OCINumberMul in the documentation provided by Oracle Corp.
+
+### `OCINumberDiv`
+
+`OCINumberDiv(err: Longint↔; number1: Real; number2: Real; result: Real←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `err` | Longint | ↔  |
+| `number1` | Real | →  |
+| `number2` | Real | →  |
+| `result` | Real | ←  |
+
+Please refer to the command OCINumberDiv in the documentation provided by Oracle Corp.
+
+### `OCINumberPower`
+
+`OCINumberPower(err: Longint↔; base: Real; exp: Real; result: Real←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `err` | Longint | ↔  |
+| `base` | Real | →  |
+| `exp` | Real | →  |
+| `result` | Real | ←  |
+
+Please refer to the command OCINumberPower in the documentation provided by Oracle Corp.
+
+### `OCINumberLog`
+
+`OCINumberLog(err: Longint↔; base: Real; number: Real; result: Real←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `err` | Longint | ↔  |
+| `base` | Real | →  |
+| `number` | Real | →  |
+| `result` | Real | ←  |
+
+Please refer to the command OCINumberLog in the documentation provided by Oracle Corp.
+
+### `OCINumberArcTan2`
+
+`OCINumberArcTan2(err: Longint↔; number1: Real; number2: Real; result: Real←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `err` | Longint | ↔  |
+| `number1` | Real | →  |
+| `number2` | Real | →  |
+| `result` | Real | ←  |
+
+Please refer to the command OCINumberArcTan2 in the documentation provided by Oracle Corp.
+
+### `OCINumberSqrt`
+
+`OCINumberSqrt(err: Longint↔; number: Real; result: Real←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `err` | Longint | ↔  |
+| `number` | Real | →  |
+| `result` | Real | ←  |
+
+Please refer to the command OCINumberSqrt in the documentation provided by Oracle Corp.
+
+### `OCINumberLn`
+
+`OCINumberLn(err: Longint↔; number: Real; result: Real←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `err` | Longint | ↔  |
+| `number` | Real | →  |
+| `result` | Real | ←  |
+
+Please refer to the command OCINumberLn in the documentation provided by Oracle Corp.
+
+### `OCINumberExp`
+
+`OCINumberExp(err: Longint↔; number: Real; result: Real←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `err` | Longint | ↔  |
+| `number` | Real | →  |
+| `result` | Real | ←  |
+
+Please refer to the command OCINumberExp in the documentation provided by Oracle Corp.
+
+### `OCINumberSin`
+
+`OCINumberSin(err: Longint↔; number: Real; result: Real←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `err` | Longint | ↔  |
+| `number` | Real | →  |
+| `result` | Real | ←  |
+
+Please refer to the command OCINumberSin in the documentation provided by Oracle Corp.
+
+### `OCINumberCos`
+
+`OCINumberCos(err: Longint↔; number: Real; result: Real←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `err` | Longint | ↔  |
+| `number` | Real | →  |
+| `result` | Real | ←  |
+
+Please refer to the command OCINumberCos in the documentation provided by Oracle Corp.
+
+### `OCINumberTan`
+
+`OCINumberTan(err: Longint↔; number: Real; result: Real←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `err` | Longint | ↔  |
+| `number` | Real | →  |
+| `result` | Real | ←  |
+
+Please refer to the command OCINumberTan in the documentation provided by Oracle Corp.
+
+### `OCINumberArcSin`
+
+`OCINumberArcSin(err: Longint↔; number: Real; result: Real←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `err` | Longint | ↔  |
+| `number` | Real | →  |
+| `result` | Real | ←  |
+
+Please refer to the command OCINumberArcSin in the documentation provided by Oracle Corp.
+
+### `OCINumberArcCos`
+
+`OCINumberArcCos(err: Longint↔; number: Real; result: Real←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `err` | Longint | ↔  |
+| `number` | Real | →  |
+| `result` | Real | ←  |
+
+Please refer to the command OCINumberArcCos in the documentation provided by Oracle Corp.
+
+### `OCINumberArcTan`
+
+`OCINumberArcTan(err: Longint↔; number: Real; result: Real←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `err` | Longint | ↔  |
+| `number` | Real | →  |
+| `result` | Real | ←  |
+
+Please refer to the command OCINumberArcTan in the documentation provided by Oracle Corp.
+
+### `OCINumberHypSin`
+
+`OCINumberHypSin(err: Longint↔; number: Real; result: Real←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `err` | Longint | ↔  |
+| `number` | Real | →  |
+| `result` | Real | ←  |
+
+Please refer to the command OCINumberHypSin in the documentation provided by Oracle Corp.
+
+### `OCINumberHypCos`
+
+`OCINumberHypCos(err: Longint↔; number: Real; result: Real←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `err` | Longint | ↔  |
+| `number` | Real | →  |
+| `result` | Real | ←  |
+
+Please refer to the command OCINumberHypCos in the documentation provided by Oracle Corp.
+
+### `OCINumberHypTan`
+
+`OCINumberHypTan(err: Longint↔; number: Real; result: Real←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `err` | Longint | ↔  |
+| `number` | Real | →  |
+| `result` | Real | ←  |
+
+Please refer to the command OCINumberHypTan in the documentation provided by Oracle Corp.
+
+### `OCINumberTrunc`
+
+`OCINumberTrunc(err: Longint↔; number: Real; decplace: Longint; result: Real←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `err` | Longint | ↔  |
+| `number` | Real | →  |
+| `decplace` | Longint | →  |
+| `result` | Real | ←  |
+
+Please refer to the command OCINumberTrunc in the documentation provided by Oracle Corp.
+
+### `OCINumberRound`
+
+`OCINumberRound(err: Longint↔; number: Real; decplace: Longint; result: Real←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `err` | Longint | ↔  |
+| `number` | Real | →  |
+| `decplace` | Longint | →  |
+| `result` | Real | ←  |
+
+Please refer to the command OCINumberRound in the documentation provided by Oracle Corp.
+
+### `OCINumberIntPower`
+
+`OCINumberIntPower(err: Longint↔; base: Real; exp: Longint; result: Real←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `err` | Longint | ↔  |
+| `base` | Real | →  |
+| `exp` | Longint | →  |
+| `result` | Real | ←  |
+
+Please refer to the command OCINumberIntPower in the documentation provided by Oracle Corp.
+
+### `OCINumberFromText`
+
+`OCINumberFromText(err: Longint↔; str: Text; fmt: Text; nls_params: Text; number: Real←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `err` | Longint | ↔  |
+| `str` | Text | →  |
+| `fmt` | Text | →  |
+| `nls_params` | Text | →  |
+| `number` | Real | ←  |
+
+Please refer to the command OCINumberFromText in the documentation provided by Oracle Corp.
+
+### `OCINumberToText`
+
+`OCINumberToText(err: Longint↔; number: Real; fmt: Text; nls_params: Text; buf: Pointer←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `err` | Longint | ↔  |
+| `number` | Real | →  |
+| `fmt` | Text | →  |
+| `nls_params` | Text | →  |
+| `buf` | Pointer | ←  |
+
+Please refer to the command OCINumberToText in the documentation provided by Oracle Corp.
+
+## OCINumber values
+
+The `OCINumber*` commands are **not** handle-based: they convert 4D `Real`
+values to Oracle `NUMBER`, apply the OCI math function, and write the
+`Real` result back into the trailing parameter — e.g.
+`OCINumberAdd(errhp; number1; number2; result)`. `OCINumberFromText` /
+`OCINumberToText` convert between text and `Real` with a format string.

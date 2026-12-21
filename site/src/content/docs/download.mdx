@@ -1,0 +1,37 @@
+---
+title: Download
+description: "Signed, notarized builds of 4D for OCI for macOS and Windows."
+---
+
+import Downloads from '../../components/Downloads.astro';
+
+<Downloads />
+
+## What's in the release
+
+Each release attaches two archives built from the same commit:
+
+- **`4D-for-OCI-<version>.zip`** — the `.bundle` for macOS *and* Windows:
+  `Contents/MacOS` (signed, notarized) and `Contents/Windows64` (all five
+  PE files Authenticode-signed, including the Oracle Instant Client
+  runtime).
+- **`4D-for-OCI-<version>.dmg`** — macOS installer image, stapled.
+- **`SHA256SUMS`** — checksums for both archives.
+
+## Requirements
+
+- **4D v21+** (64-bit)
+- **Oracle Instant Client** — Basic + SDK. Windows binaries ship inside
+  the bundle; on macOS install the arm64 client and see
+  `oracle/README.md` for the expected `oracle/macos-aarm64` layout.
+- A reachable Oracle database (or `tnsnames.ora`/EZCONNECT descriptor).
+
+## Verifying
+
+```bash
+shasum -a 256 -c SHA256SUMS
+```
+
+On Windows, right-click each DLL/4DX → *Properties → Digital Signatures*
+to see the 4D Japan signature; on macOS `codesign -dv` and
+`spctl -a -vv` report the notarized status.

@@ -1,0 +1,56 @@
+---
+title: How it works
+description: "The handle table, the OCI bridge, string conversion and the build layout."
+---
+
+## Architecture
+
+```
+4D method calls  →  PluginMain (selector dispatch)
+                 →  cmd_* wrappers (4D-for-OCI-4dplugin.cpp)
+                 →  oci_bridge.h helpers (handle table, string/date/blob conversion)
+                 →  Oracle Instant Client (oci.dll / libclntsh)
+                 →  Oracle database
+```
+
+`PluginMain` dispatches on the manifest selector to one `cmd_*` function
+per command. Each wrapper reads 4D parameters, resolves handle IDs to OCI
+pointers, calls the OCI function, and writes results back.
+
+## The handle table
+
+OCI pointers are 8 bytes; 4D `Longint` parameters are 4. `OCIHandleTable`
+(a mutex-guarded map) assigns each registered pointer a small integer ID.
+Entries record an OCI type tag and an optional **parent** — freeing a
+parent invalidates its children (iterators, bind/define buffers, element
+handles). Unknown or freed IDs resolve to `nullptr`, and wrappers return
+`OCI_ERROR` rather than dereferencing them.
+
+## Value conversion
+
+- **Text**: 4D strings are UTF-16 (`PA_Unistring`); Oracle expects UTF-8
+  (`OraText`). `unistr_to_utf8`/`utf8_to_unistring` convert at the
+  boundary.
+- **Dates**: Oracle `DATE` includes time; the plugin splits it into 4D
+  Date + Time parameters via `date_param_to_ocidate` /
+  `ocidate_to_date_param`.
+- **Blobs**: LOB and RAW data moves as 4D `Blob` handles
+  (`PA_SetBlobParameter`, `PA_GetBlobHandleParameter`).
+- **OCINumber**: math commands convert `Real` ↔ `OCINumber` internally —
+  no NUMBER handles cross the boundary.
+
+## Statement buffers
+
+Bind and define registrations are tracked per statement
+(`stmtBuffers()`), so `OCIStmtFetch` knows which 4D variables to write
+back after each row.
+
+## Build and bundle
+
+CMake builds `4D-for-OCI.4DX`/`.dylib` plus a `.bundle` containing
+`Contents/MacOS`, `Contents/Windows64` (the plugin and the Oracle
+Instant Client DLLs) and `Resources/manifest.json`. The release workflow
+builds Windows first, signs all five PE files through the central
+Trusted Signing service, then builds macOS, merges the *signed* Windows
+binaries into the bundle, codesigns and notarizes it, and publishes the
+zip + dmg.

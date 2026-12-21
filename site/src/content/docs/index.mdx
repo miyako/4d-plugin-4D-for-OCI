@@ -1,0 +1,150 @@
+---
+title: 4D for OCI — the Oracle Call Interface for 4D
+description: "A modern clone of the 2004 4D for OCI plug-in: all 147 OCI* commands over the Oracle Call Interface — connections, statements, LOBs, NUMBER math, dates, refs, RAW and object collections — on macOS and Windows."
+template: splash
+editUrl: false
+prev: false
+next: false
+hero:
+  title: 4D for OCI
+---
+
+import { Image } from 'astro:assets';
+import Downloads from '../../components/Downloads.astro';
+import Icon from '../../components/Icon.astro';
+import commandsArt from '../../assets/art/commands.jpg';
+import { href } from '../../components/url';
+
+<section class="ct-bleed" aria-labelledby="why">
+<div class="ct-inner">
+<span class="ct-eyebrow">Why 4D for OCI</span>
+<h2 id="why" class="ct-section-title">The 2004 plug-in's command set, rebuilt for 64-bit.</h2>
+<p class="ct-lead">The original <em>4D for OCI</em> plug-in was deprecated in 2020. This clone keeps its <code>OCI*</code> command names and calling conventions — handles as Longint IDs, UTF-16 ↔ UTF-8 conversion built in — while running on 64-bit macOS (Apple silicon) and Windows x64 against the Oracle Instant Client.</p>
+
+<div class="ct-stats">
+  <div class="ct-stat"><b>147</b><span>OCI* commands across 14 groups</span></div>
+  <div class="ct-stat"><b>2</b><span>platforms: macOS universal and Windows x64</span></div>
+  <div class="ct-stat"><b>1</b><span>dependency: Oracle Instant Client (Basic + SDK)</span></div>
+  <div class="ct-stat"><b>16</b><span>test suites in the bundled 4D project</span></div>
+</div>
+
+<div class="ct-grid">
+  <a class="ct-card" href={href('features/commands/')}>
+    <span class="ct-icon"><Icon name="code" /></span>
+    <h3>The command set</h3>
+    <p>Connections, statements, binds, LOBs, NUMBER math, dates, refs, RAW and object collections — grouped and documented.</p>
+  </a>
+  <a class="ct-card" href={href('features/architecture/')}>
+    <span class="ct-icon"><Icon name="server" /></span>
+    <h3>How it works</h3>
+    <p>A handle table maps 4D Longints to OCI pointers; a bridge layer converts strings, dates and blobs.</p>
+  </a>
+  <a class="ct-card" href={href('features/security/')}>
+    <span class="ct-icon"><Icon name="shield" /></span>
+    <h3>Security</h3>
+    <p>Signed and notarized macOS bundle, Authenticode-signed Windows binaries, credentials passed to Oracle — never logged.</p>
+  </a>
+  <a class="ct-card" href={href('reference/')}>
+    <span class="ct-icon"><Icon name="book" /></span>
+    <h3>Command reference</h3>
+    <p>All 147 commands with signatures and parameters, from the 2004 guide, its addendum and this implementation.</p>
+  </a>
+  <a class="ct-card" href={href('test-project/')}>
+    <span class="ct-icon"><Icon name="compass" /></span>
+    <h3>Test project</h3>
+    <p>A 4D project with test methods for every command group, run in CI on both platforms.</p>
+  </a>
+  <a class="ct-card" href={href('docs/project/')}>
+    <span class="ct-icon"><Icon name="globe" /></span>
+    <h3>Project overview</h3>
+    <p>Status, prerequisites, build instructions and architecture notes from the repository README.</p>
+  </a>
+</div>
+</div>
+</section>
+
+<section class="ct-bleed ct-alt" aria-labelledby="connect">
+<div class="ct-inner">
+<span class="ct-eyebrow">Connecting</span>
+<h2 id="connect" class="ct-section-title">Environment, handles, logon</h2>
+<p class="ct-lead">OCI is handle-based: you create an environment, allocate error/server/service/session/statement handles, and pass their Longint IDs to every command. <code>OCILogon</code> returns a ready-to-use service context.</p>
+
+<div class="ct-compare">
+<div>
+<p class="ct-label">Connect and query</p>
+
+```4d
+$status:=OCIEnvCreate($envhp; OCI_DEFAULT)
+$status:=OCIHandleAlloc($envhp; $errhp; OCI_HTYPE_ERROR)
+$status:=OCILogon($envhp; $errhp; $svchp; "scott"; "tiger"; "orcl")
+
+$status:=OCIHandleAlloc($envhp; $stmtp; OCI_HTYPE_STMT)
+$status:=OCIStmtPrepare($stmtp; $errhp; "SELECT * FROM emp WHERE deptno = :1"; OCI_NTV_SYNTAX)
+$status:=OCIBindByPos($stmtp; $bindp; $errhp; 1; $dept; SQLT_NUM)
+$status:=OCIStmtExecute($svchp; $stmtp; $errhp; 0; 0; 0; 0; OCI_DEFAULT)
+While (OCIStmtFetch($stmtp; $errhp; 1)=OCI_SUCCESS)
+  <span class="c">// fetch into defined variables</span>
+End while
+```
+</div>
+<div>
+<p class="ct-label">What you get</p>
+<ul class="ct-checks">
+  <li>Thin wrappers over OCI — same semantics as the C API, 4D-native parameters</li>
+  <li>Text in UTF-16 ↔ Oracle UTF-8 conversion handled for you</li>
+  <li>OCI errors via <code>OCIErrorGet</code> and the <code>OCIOnErrCall</code> hook</li>
+  <li>LOBs, NUMBER math, dates, REF, RAW and VARRAY/nested-table collections</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="ct-bleed" aria-labelledby="features">
+<div class="ct-inner ct-split">
+<div>
+<span class="ct-eyebrow">Coverage</span>
+<h2 id="features" class="ct-section-title">From logon to nested tables</h2>
+<p class="ct-lead">The command set covers the full OCI surface the 2004 plug-in exposed, plus the object/collection commands added later: iterators, nested tables, type lookup and object instantiation.</p>
+<ul class="ct-checks">
+  <li><strong>Connection</strong> — environment, handles, logon/logoff, server attach, sessions, break/reset</li>
+  <li><strong>Statements</strong> — prepare, execute, fetch, bind by position/name, define, describe</li>
+  <li><strong>LOBs</strong> — locator read/write/append, file API, temporary LOBs, buffering</li>
+  <li><strong>Math &amp; types</strong> — OCINumber on 4D Reals, OCIDate split into 4D Date/Time, REF and RAW</li>
+  <li><strong>Objects</strong> — TDO lookup, OCIObjectNew, collections, iterators and nested tables</li>
+</ul>
+</div>
+<figure class="shot">
+  <Image src={commandsArt} alt="Abstract visualization of database commands flowing into an Oracle-style cylinder" class="ct-art" widths={[640, 960, 1280]} sizes="(min-width: 60rem) 50vw, 100vw" />
+  <figcaption>OCI commands grouped by theme in the manifest.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="ct-bleed ct-alt" aria-labelledby="trust">
+<div class="ct-inner">
+<span class="ct-eyebrow">Trust</span>
+<h2 id="trust" class="ct-section-title">Signed, notarized, checksum-verified</h2>
+<p class="ct-lead">Releases ship a zip and a stapled dmg containing the universal <code>.bundle</code>. macOS binaries are Developer ID signed and notarized; every Windows PE file — including the 302&nbsp;MiB Oracle Instant Client runtime — is Authenticode-signed through a central Trusted Signing service, with evidence published per release.</p>
+
+<div class="ct-grid">
+  <div class="ct-card">
+    <span class="ct-icon"><Icon name="shield" /></span>
+    <h3>Windows Authenticode</h3>
+    <p>All five Windows binaries signed via Azure Trusted Signing, timestamped and chained to the pinned Microsoft root.</p>
+  </div>
+  <div class="ct-card">
+    <span class="ct-icon"><Icon name="download" /></span>
+    <h3>macOS notarization</h3>
+    <p>Developer ID signature plus Apple notarization, stapled to the dmg.</p>
+  </div>
+  <div class="ct-card">
+    <span class="ct-icon"><Icon name="file" /></span>
+    <h3>SHA256SUMS</h3>
+    <p>Every release carries a checksum file so you can verify the archive you downloaded.</p>
+  </div>
+</div>
+</div>
+</section>
+
+<Downloads />

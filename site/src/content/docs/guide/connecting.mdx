@@ -1,0 +1,60 @@
+---
+title: Connecting
+description: "OCIEnvCreate modes, OCILogon, server attach and session begin, TNS names and Instant Client setup."
+---
+
+## Prerequisites
+
+The plugin needs the **Oracle Instant Client** (Basic *and* SDK packages)
+next to the bundle. The release bundles the Windows runtime DLLs
+(including `oraociei.dll`) inside `Contents/Windows64`; on macOS the
+Instant Client dylibs are resolved through `@loader_path`-relative install
+names — see the repository's `oracle/README.md` for the expected layout.
+
+## Environment
+
+```4d
+$status:=OCIEnvCreate($envhp; OCI_DEFAULT)
+```
+
+`OCIEnvCreate(envhpp; mode)` creates the OCI environment and returns its
+handle. `mode` is one of the `OCI_*` constants from `constants.xlf` —
+`OCI_DEFAULT` for plain relational use, `OCI_OBJECT` (or
+`OCI_EVENTS|OCI_OBJECT`) when you plan to use type/collection/object
+commands. Create the environment **once**; `OCITerminate` ends it.
+
+Allocate an error handle immediately — almost every command takes one:
+
+```4d
+$status:=OCIHandleAlloc($envhp; $errhp; OCI_HTYPE_ERROR)
+```
+
+## Logging on
+
+The common case is a single call that returns a service context:
+
+```4d
+$status:=OCILogon($envhp; $errhp; $svchp; "scott"; "tiger"; "orcl")
+```
+
+`dbname` is a connect descriptor: a TNS alias from `tnsnames.ora`, an
+EZCONNECT string (`//host:port/service`), or a full descriptor. Passwords
+are passed as Text and converted to UTF-8 for OCI — they are not logged.
+
+For server-authenticated or session-based flows, the lower-level commands
+are available: `OCIHandleAlloc` an `OCI_HTYPE_SERVER` and
+`OCI_HTYPE_SVCCTX`/`OCI_HTYPE_SESSION`, `OCIServerAttach`,
+`OCISessionBegin` (with `OCI_CRED_RDBMS`, `OCI_CRED_OS`, …), then
+`OCILogon`/`OCILogoff` on the session as needed.
+
+`OCIGetTnsnamesPath` returns the resolved `tnsnames.ora` location
+(`TNS_ADMIN` on Windows, the Instant Client `network/admin` directory on
+macOS). `OCIGetEnv`/`OCISetEnv` read and write the `ORACLE_HOME`,
+`ORA_NLS33` and `TNS_ADMIN` variables the plugin consults.
+
+## Transactions
+
+`OCITransStart` begins a transaction on the service context;
+`OCITransCommit`/`OCITransRollback` end it. `OCITransPrepare`,
+`OCITransDetach` and `OCITransForget` cover two-phase commit. See
+[Transactions](../../reference/transaction/) for signatures.

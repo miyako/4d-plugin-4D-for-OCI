@@ -1,0 +1,413 @@
+---
+title: "Command reference: Large objects"
+description: "LOB read/write, files, temporary LOBs and durations — signatures, parameters and behavior of the OCI* commands in this group."
+sidebar:
+  order: 7
+editUrl: false
+---
+
+The 30 commands of the *Large objects* group, in manifest order. Parameter descriptions come from the 2004 reference guide and its addendum; signatures reflect this implementation. Commands are thin wrappers over the Oracle Call Interface — see [the user guide](../../guide/) for the handle model and typical flows.
+
+### `OCILobAppend`
+
+`OCILobAppend(svchp: Longint; errhp: Longint↔; dst_locp: Longint↔; src_locp: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `svchp` | Longint | →  |
+| `errhp` | Longint | ↔  |
+| `dst_locp` | Longint | ↔  |
+| `src_locp` | Longint | →  |
+
+Please refer to the command OCILobAppend in the documentation provided by Oracle Corp.
+
+### `OCILobAssign`
+
+`OCILobAssign(envhp: Longint↔; errhp: Longint↔; src_locp: Longint; dst_locp: Longint↔) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `envhp` | Longint | ↔  |
+| `errhp` | Longint | ↔  |
+| `src_locp` | Longint | →  |
+| `dst_locp` | Longint | ↔  |
+
+Please refer to the command OCILobAssign in the documentation provided by Oracle Corp.
+
+### `OCILobCharSetForm`
+
+`OCILobCharSetForm(envhp: Longint↔; errhp: Longint↔; locp: Longint; csfrm: Longint←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `envhp` | Longint | ↔  |
+| `errhp` | Longint | ↔  |
+| `locp` | Longint | →  |
+| `csfrm` | Longint | ←  |
+
+Please refer to the command OCILobCharSetForm in the documentation provided by Oracle Corp.
+
+### `OCILobCharSetId`
+
+`OCILobCharSetId(envhp: Longint↔; errhp: Longint↔; locp: Longint; csid: Longint←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `envhp` | Longint | ↔  |
+| `errhp` | Longint | ↔  |
+| `locp` | Longint | →  |
+| `csid` | Longint | ←  |
+
+Please refer to the command OCILobCharSetId in the documentation provided by Oracle Corp.
+
+### `OCILobCopy`
+
+`OCILobCopy(svchp: Longint; errhp: Longint↔; dst_locp: Longint↔; src_locp: Longint; amount: Longint; dst_offset: Longint; src_offset: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `svchp` | Longint | →  |
+| `errhp` | Longint | ↔  |
+| `dst_locp` | Longint | ↔  |
+| `src_locp` | Longint | →  |
+| `amount` | Longint | →  |
+| `dst_offset` | Longint | →  |
+| `src_offset` | Longint | →  |
+
+Please refer to the command OCILobCopy in the documentation provided by Oracle Corp.
+
+### `OCILobCreateTemporary`
+
+`OCILobCreateTemporary(svchp: Longint; errhp: Longint↔; locp: Longint↔; csid: Longint; csform: Longint; lobtype: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `svchp` | Longint | →  |
+| `errhp` | Longint | ↔  |
+| `locp` | Longint | ↔  |
+| `csid` | Longint | →  |
+| `csform` | Longint | →  |
+| `lobtype` | Longint | →  |
+
+### `OCILobDisableBuffering`
+
+`OCILobDisableBuffering(svchp: Longint; errhp: Longint↔; locp: Longint↔) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `svchp` | Longint | →  |
+| `errhp` | Longint | ↔  |
+| `locp` | Longint | ↔  |
+
+Please refer to the command OCILobDisableBuffering in the documentation provided by Oracle Corp.
+
+### `OCILobEnableBuffering`
+
+`OCILobEnableBuffering(svchp: Longint; errhp: Longint↔; locp: Longint↔) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `svchp` | Longint | →  |
+| `errhp` | Longint | ↔  |
+| `locp` | Longint | ↔  |
+
+Please refer to the command OCILobEnableBuffering in the documentation provided by Oracle Corp.
+
+### `OCILobErase`
+
+`OCILobErase(svchp: Longint; errhp: Longint↔; locp: Longint↔; amount: Longint↔; offset: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `svchp` | Longint | →  |
+| `errhp` | Longint | ↔  |
+| `locp` | Longint | ↔  |
+| `amount` | Longint | ↔  |
+| `offset` | Longint | →  |
+
+Please refer to the command OCILobErase in the documentation provided by Oracle Corp.
+
+### `OCILobFileClose`
+
+`OCILobFileClose(svchp: Longint; errhp: Longint↔; filep: Longint↔) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `svchp` | Longint | →  |
+| `errhp` | Longint | ↔  |
+| `filep` | Longint | ↔  |
+
+Please refer to the command OCILobFileClose in the documentation provided by Oracle Corp.
+
+### `OCILobFileCloseAll`
+
+`OCILobFileCloseAll(svchp: Longint; errhp: Longint↔) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `svchp` | Longint | →  |
+| `errhp` | Longint | ↔  |
+
+Please refer to the command OCILobFileCloseAll in the documentation provided by Oracle Corp.
+
+### `OCILobFileExists`
+
+`OCILobFileExists(svchp: Longint; errhp: Longint↔; filep: Longint; flag: Longint←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `svchp` | Longint | →  |
+| `errhp` | Longint | ↔  |
+| `filep` | Longint | →  |
+| `flag` | Longint | ←  |
+
+Please refer to the command OCILobFileExists in the documentation provided by Oracle Corp.
+
+### `OCILobFileGetName`
+
+`OCILobFileGetName(envhp: Longint↔; errhp: Longint↔; filepp: Longint; dir_alias: Pointer←; filename: Pointer←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `envhp` | Longint | ↔  |
+| `errhp` | Longint | ↔  |
+| `filepp` | Longint | →  |
+| `dir_alias` | Pointer | ←  |
+| `filename` | Pointer | ←  |
+
+Please refer to the command OCILobFileGetName in the documentation provided by Oracle Corp.
+
+### `OCILobFileIsOpen`
+
+`OCILobFileIsOpen(svchp: Longint; errhp: Longint↔; filep: Longint; flag: Longint←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `svchp` | Longint | →  |
+| `errhp` | Longint | ↔  |
+| `filep` | Longint | →  |
+| `flag` | Longint | ←  |
+
+Please refer to the command OCILobFileIsOpen in the documentation provided by Oracle Corp.
+
+### `OCILobFileOpen`
+
+`OCILobFileOpen(svchp: Longint; errhp: Longint↔; filep: Longint↔; mode: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `svchp` | Longint | →  |
+| `errhp` | Longint | ↔  |
+| `filep` | Longint | ↔  |
+| `mode` | Longint | →  |
+
+Please refer to the command OCILobFileOpen in the documentation provided by Oracle Corp.
+
+### `OCILobFileSetName`
+
+`OCILobFileSetName(envhp: Longint↔; errhp: Longint↔; filepp: Longint↔; dir_alias: Text; filename: Text) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `envhp` | Longint | ↔  |
+| `errhp` | Longint | ↔  |
+| `filepp` | Longint | ↔  |
+| `dir_alias` | Text | →  |
+| `filename` | Text | →  |
+
+Please refer to the command OCILobFileSetName in the documentation provided by Oracle Corp.
+
+### `OCILobFlushBuffer`
+
+`OCILobFlushBuffer(svchp: Longint↔; errhp: Longint↔; locp: Longint↔; flag: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `svchp` | Longint | ↔  |
+| `errhp` | Longint | ↔  |
+| `locp` | Longint | ↔  |
+| `flag` | Longint | →  |
+
+Please refer to the command OCILobFlushBuffer in the documentation provided by Oracle Corp.
+
+### `OCILobFreeTemporary`
+
+`OCILobFreeTemporary(svchp: Longint↔; errhp: Longint↔; locp: Longint↔) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `svchp` | Longint | ↔  |
+| `errhp` | Longint | ↔  |
+| `locp` | Longint | ↔  |
+
+Please refer to the command OCILobFreeTemporary in the documentation provided by Oracle Corp.
+
+### `OCILobGetChunkSize`
+
+`OCILobGetChunkSize(svchp: Longint; errhp: Longint↔; locp: Longint↔; chunk_size: Longint←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `svchp` | Longint | →  |
+| `errhp` | Longint | ↔  |
+| `locp` | Longint | ↔  |
+| `chunk_size` | Longint | ←  |
+
+Please refer to the command OCILobGetChunkSize in the documentation provided by Oracle Corp.
+
+### `OCILobGetLength`
+
+`OCILobGetLength(svchp: Longint; errhp: Longint↔; locp: Longint; lenp: Longint←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `svchp` | Longint | →  |
+| `errhp` | Longint | ↔  |
+| `locp` | Longint | →  |
+| `lenp` | Longint | ←  |
+
+Please refer to the command OCILobGetLength in the documentation provided by Oracle Corp.
+
+### `OCILobIsEqual`
+
+`OCILobIsEqual(envhp: Longint; x: Longint; y: Longint; is_equal: Longint←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `envhp` | Longint | →  |
+| `x` | Longint | →  |
+| `y` | Longint | →  |
+| `is_equal` | Longint | ←  |
+
+Please refer to the command OCILobIsEqual in the documentation provided by Oracle Corp.
+
+### `OCILobIsTemporary`
+
+`OCILobIsTemporary(envhp: Longint; errhp: Longint↔; locp: Longint; is_tempoary: Longint←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `envhp` | Longint | →  |
+| `errhp` | Longint | ↔  |
+| `locp` | Longint | →  |
+| `is_tempoary` | Longint | ←  |
+
+Please refer to the command OCILobIsTemporary in the documentation provided by Oracle Corp.
+
+### `OCILobLoadFromFile`
+
+`OCILobLoadFromFile(svchp: Longint; errhp: Longint↔; dst_locp: Longint↔; src_locp: Longint↔; amount: Longint; dst_offset: Longint; src_offset: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `svchp` | Longint | →  |
+| `errhp` | Longint | ↔  |
+| `dst_locp` | Longint | ↔  |
+| `src_locp` | Longint | ↔  |
+| `amount` | Longint | →  |
+| `dst_offset` | Longint | →  |
+| `src_offset` | Longint | →  |
+
+Please refer to the command OCILobLoadFromFile in the documentation provided by Oracle Corp.
+
+### `OCILobLocatorIsInit`
+
+`OCILobLocatorIsInit(envhp: Longint↔; errhp: Longint↔; locp: Longint; is_initialized: Longint←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `envhp` | Longint | ↔  |
+| `errhp` | Longint | ↔  |
+| `locp` | Longint | →  |
+| `is_initialized` | Longint | ←  |
+
+Please refer to the command OCILobLocatorIsInit in the documentation provided by Oracle Corp.
+
+### `OCILobRead`
+
+`OCILobRead(svchp: Longint; errhp: Longint↔; locp: Longint↔; offset: Longint; blob_out: Blob←) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `svchp` | Longint | →  |
+| `errhp` | Longint | ↔  |
+| `locp` | Longint | ↔  |
+| `offset` | Longint | →  |
+| `blob_out` | Blob | ←  |
+
+> Reads from `offset` to the end of the LOB into a Blob (the 2004 guide's amount/offset scheme was simplified).
+
+### `OCILobTrim`
+
+`OCILobTrim(svchp: Longint; errhp: Longint↔; locp: Longint↔; newlen: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `svchp` | Longint | →  |
+| `errhp` | Longint | ↔  |
+| `locp` | Longint | ↔  |
+| `newlen` | Longint | →  |
+
+Please refer to the command OCILobTrim in the documentation provided by Oracle Corp.
+
+### `OCILobWrite`
+
+`OCILobWrite(svchp: Longint; errhp: Longint↔; locp: Longint↔; offset: Longint; blob_in: Blob) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `svchp` | Longint | →  |
+| `errhp` | Longint | ↔  |
+| `locp` | Longint | ↔  |
+| `offset` | Longint | →  |
+| `blob_in` | Blob | →  |
+
+> Writes a whole Blob at `offset` (simplified vs the 2004 guide).
+
+### `OCILobWriteAppend`
+
+`OCILobWriteAppend(svchp: Longint; errhp: Longint↔; locp: Longint↔; bufp: Blob) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `svchp` | Longint | →  |
+| `errhp` | Longint | ↔  |
+| `locp` | Longint | ↔  |
+| `bufp` | Blob | →  |
+
+Please refer to the command OCILobWriteAppend in the documentation provided by Oracle Corp.
+
+### `OCIDurationBegin`
+
+`OCIDurationBegin(envhp: Longint; errhp: Longint↔; svchp: Longint; duration: Longint↔) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `envhp` | Longint | →  |
+| `errhp` | Longint | ↔  |
+| `svchp` | Longint | →  |
+| `duration` | Longint | ↔  |
+
+### `OCIDurationEnd`
+
+`OCIDurationEnd(env: Longint↔; err: Longint↔; duration: Longint; svc: Longint) : Longint`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | Longint | ↔  |
+| `err` | Longint | ↔  |
+| `duration` | Longint | →  |
+| `svc` | Longint | →  |
+
+Please refer to the command OCIDurationEnd in the documentation provided by Oracle Corp.
+
+## LOB locators and files
+
+A LOB column value is a *locator* handle: read/write/append/trim/erase it
+with the `OCILob*` data commands — `OCILobRead`/`OCILobWrite` transfer whole
+4D `Blob`s at a byte offset — or stream it through the `OCILobFile*`
+file API (`OCILobFileSetName` + `OCILobFileOpen`, then `OCILobLoadFromFile` /
+`OCILobFileClose`). `OCILobCreateTemporary`/`OCILobFreeTemporary` manage
+session-temporary LOBs; `OCILobEnableBuffering`/`DisableBuffering` and
+`OCILobFlushBuffer` control client-side buffering. `OCIDuration*` brackets
+operations whose duration must be timed.

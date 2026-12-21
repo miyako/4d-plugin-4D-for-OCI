@@ -1,0 +1,48 @@
+---
+title: Errors
+description: "OCI status codes, reading Oracle error messages with OCIErrorGet, and the OCIOnErrCall hook."
+---
+
+## Status codes
+
+Every command returns a `Longint` status. The common values are defined in
+`constants.xlf`:
+
+| Constant | Meaning |
+|---|---|
+| `OCI_SUCCESS` | succeeded |
+| `OCI_SUCCESS_WITH_INFO` | succeeded, warnings available |
+| `OCI_ERROR` | failed — read the error handle |
+| `OCI_INVALID_HANDLE` | bad or freed handle ID |
+| `OCI_NEED_DATA` / `OCI_STILL_EXECUTING` | async/streaming states |
+| `OCI_NO_DATA` | fetch exhausted the result set |
+
+The plugin also returns `OCI_ERROR` itself when a required handle ID is
+`0` or unknown — the handle table never dereferences invalid IDs.
+
+## Reading the Oracle error
+
+After a failure, call `OCIErrorGet` on the **error handle** you passed in:
+it returns the Oracle error number and message text. `OCIStmtGetBindInfo`
+and the `OCIAttrGet*` commands expose statement/handle metadata when you
+need to diagnose prepares and binds.
+
+## The error callback
+
+```4d
+$status:=OCIOnErrCall("MyErrMethod")
+```
+
+`OCIOnErrCall` installs a 4D method invoked on OCI errors; the method
+receives `$1` = error code and `$2` = handle ID as `C_LONGINT` variables.
+Pass `OCIOnErrCall("")` to restore default handling.
+
+## Defensive habits
+
+- Check `OCI_SUCCESS` **and** `OCI_SUCCESS_WITH_INFO` where the command
+  distinguishes them; most callers treat both as OK.
+- Free handles in reverse order of allocation; child handles (binds,
+  defines, iterators, LOB locators) are invalidated when their parent is
+  freed.
+- `OCIBreak` cancels a running call on any handle; `OCIReset` returns a
+  statement/session to a clean state.
